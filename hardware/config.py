@@ -13,9 +13,9 @@ CLOUD_RUN_URL = "https://dogmate-backend-1089229092493.us-central1.run.app"
 API_BASE_URL = os.getenv("API_BASE_URL", CLOUD_RUN_URL)
 DEVICE_ID = os.getenv("DEVICE_ID", "dogmate-rpi3b-01")
 
-# 2. 통신 주기 설정
-TELEMETRY_INTERVAL_SEC = int(os.getenv("TELEMETRY_INTERVAL_SEC", "30"))  # 센서 주기 보고 (30초)
-COMMAND_POLL_INTERVAL_SEC = int(os.getenv("COMMAND_POLL_INTERVAL_SEC", "3"))  # 원격 명령 폴링 (3초)
+# 2. 통신 주기 설정 (시연용 실시간 초고속 전송)
+TELEMETRY_INTERVAL_SEC = int(os.getenv("TELEMETRY_INTERVAL_SEC", "3"))  # 센서 주기 보고 (3초 실시간)
+COMMAND_POLL_INTERVAL_SEC = int(os.getenv("COMMAND_POLL_INTERVAL_SEC", "2"))  # 원격 명령 폴링 (2초)
 
 # 3. GrovePi+ 핀 번호 매핑
 PIN_SOUND_SENSOR = 0       # A0: 사운드 센서 (아날로그 소음 감지)
