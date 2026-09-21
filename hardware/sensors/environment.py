@@ -21,6 +21,7 @@ _sim_temp = 24.0
 _sim_hum = 50.0
 _sim_light = 350
 _sim_treat = 85
+_last_valid_treat_pct = 0
 
 
 def read_temperature_humidity():
@@ -70,16 +71,28 @@ def read_treat_level_percent():
     """
     초음파 센서(D4)로 간식 상단과의 거리를 측정하여
     간식 잔여량 비율(0~100%)로 환산합니다.
+    (0cm 타임아웃 노이즈 필터링 + 3회 중앙값 보정 내장)
     """
-    global _sim_treat
+    global _sim_treat, _last_valid_treat_pct
     if GROVE_AVAILABLE:
         try:
-            dist_cm = grovepi.ultrasonicRead(PIN_ULTRASONIC_SENSOR)
-            # 유효 거리 클램핑
-            clamped_dist = max(TREAT_CONTAINER_FULL_CM, min(TREAT_CONTAINER_EMPTY_CM, float(dist_cm)))
-            # 비율 환산: 거리가 가까울수록 간식이 많이 남은 것
-            pct = (TREAT_CONTAINER_EMPTY_CM - clamped_dist) / (TREAT_CONTAINER_EMPTY_CM - TREAT_CONTAINER_FULL_CM) * 100.0
-            return max(0, min(100, int(round(pct))))
+            valid_reads = []
+            for _ in range(3):
+                d = grovepi.ultrasonicRead(PIN_ULTRASONIC_SENSOR)
+                # 0cm(타임아웃 에러) 또는 300cm 초과 비정상값 제외 (2cm 초과 ~ 300cm 미만만 유효)
+                if d is not None and 2 < d < 300:
+                    valid_reads.append(float(d))
+                time.sleep(0.04)
+            
+            if valid_reads:
+                dist_cm = sorted(valid_reads)[len(valid_reads) // 2]
+                # 거리가 멀어지면 0% (비었음), 가까워지면 100% (가득 참)
+                clamped_dist = max(TREAT_CONTAINER_FULL_CM, min(TREAT_CONTAINER_EMPTY_CM, dist_cm))
+                pct = (TREAT_CONTAINER_EMPTY_CM - clamped_dist) / (TREAT_CONTAINER_EMPTY_CM - TREAT_CONTAINER_FULL_CM) * 100.0
+                _last_valid_treat_pct = max(0, min(100, int(round(pct))))
+                return _last_valid_treat_pct
+            else:
+                return _last_valid_treat_pct
         except Exception as e:
             print(f"[Sensor Error] 초음파 센서 읽기 실패: {e}")
 

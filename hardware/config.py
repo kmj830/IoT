@@ -27,9 +27,10 @@ PIN_BUZZER = 6             # D6: 부저
 PIN_LED = 7                # D7: 상태 표시 LED
 
 # 4. 간식통(초음파) 보정 설정 (단위: cm)
-# 간식이 가득 찼을 때 거리(최소)와 완전히 비었을 때 거리(최대)
-TREAT_CONTAINER_EMPTY_CM = 20.0
-TREAT_CONTAINER_FULL_CM = 4.0
+# 손/간식 상단과의 거리에 따른 잔여량 환산 기준:
+# 60cm 이상 멀어지면 0% (비었음), 5cm 이하로 가까워지면 100% (가득 참)
+TREAT_CONTAINER_EMPTY_CM = float(os.getenv("TREAT_CONTAINER_EMPTY_CM", "60.0"))
+TREAT_CONTAINER_FULL_CM = float(os.getenv("TREAT_CONTAINER_FULL_CM", "5.0"))
 
 # 5. 이상 짖음 감지 임계값
 SOUND_ALERT_THRESHOLD = 70       # Grove 사운드센서 70dB 초과 시 AI 추론 트리거
