@@ -528,19 +528,30 @@ class AppTelemetryHistory(Resource):
                     SELECT timestamp, temperature, humidity, light_level, treat_percent
                     FROM sensor_telemetry
                     WHERE device_id = %s
+                      AND temperature != 'NaN'::double precision
+                      AND humidity != 'NaN'::double precision
+                      AND temperature > 0
                     ORDER BY timestamp DESC
                     LIMIT %s;
                 """, (device_id, limit))
                 rows = cur.fetchall()
             
-            # 시계열 순(과거 -> 최신) 정렬하여 반환
-            history = [{
-                "timestamp": r["timestamp"].isoformat(),
-                "temperature": r["temperature"],
-                "humidity": r["humidity"],
-                "light_level": r["light_level"],
-                "treat_percent": r["treat_percent"]
-            } for r in reversed(rows)]
+            # 시계열 순(과거 -> 최신) 정렬 및 결측치 필터링하여 반환
+            history = []
+            for r in reversed(rows):
+                t = r.get("temperature")
+                h = r.get("humidity")
+                if t is None or t != t:  # NaN 검출
+                    continue
+                if h is None or h != h:
+                    continue
+                history.append({
+                    "timestamp": r["timestamp"].isoformat(),
+                    "temperature": round(float(t), 1),
+                    "humidity": round(float(h), 1),
+                    "light_level": int(r["light_level"] or 0),
+                    "treat_percent": int(r["treat_percent"] or 0)
+                })
             return history, 200
         except Exception as e:
             return {"error": str(e)}, 500
