@@ -117,7 +117,7 @@ class DogMateTestSuite:
             }
             r = requests.post(f"{self.base_url}/api/v1/devices/telemetry", json=payload, timeout=8)
             data = r.json()
-            passed = (r.status_code == 201 and data.get("status") == "recorded" and "telemetry_id" in data)
+            passed = (r.status_code == 201 and data.get("status") in ["recorded", "success"] and "telemetry_id" in data)
             self.record("REST API", "센서 텔레메트리 적재 (POST /telemetry)", passed,
                         f"HTTP {r.status_code}, Telemetry ID: {data.get('telemetry_id')}")
         except Exception as e:
@@ -193,7 +193,7 @@ class DogMateTestSuite:
                 "device_id": DEVICE_ID,
                 "status": "completed"
             }, timeout=8)
-            ack_ok = (r_ack.status_code == 200 and r_ack.json().get("status") == "acknowledged")
+            ack_ok = (r_ack.status_code == 200 and r_ack.json().get("status") in ["acknowledged", "success"])
 
             passed = (r_feed.status_code == 200 and found and ack_ok)
             self.record("REST API", "원격 간식 급여 및 ACK E2E 루프 (/feed -> /commands)", passed,

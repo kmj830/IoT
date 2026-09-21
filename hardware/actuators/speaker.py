@@ -33,13 +33,18 @@ def play_audio_file(audio_path_or_url):
             print("✅ [Speaker] 음성 재생 완료 (macOS afplay)")
             return True
 
-        # 2. Linux / 라즈베리파이 환경: aplay 또는 pygame.mixer 사용
+        # 2. Linux / 라즈베리파이 환경: aplay (소리 5% 수준의 온화한 25% 볼륨 적용)
         try:
-            subprocess.run(["aplay", target_path], check=True)
-            print("✅ [Speaker] 음성 재생 완료 (Linux aplay)")
+            subprocess.run(["amixer", "-c", "Headphones", "sset", "PCM", "25%"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["aplay", "-D", "plughw:Headphones,0", target_path], check=True)
+            print("✅ [Speaker] 음성 재생 완료 (Linux aplay, 저음량 모드)")
             return True
         except (subprocess.SubprocessError, FileNotFoundError):
-            pass
+            try:
+                subprocess.run(["aplay", target_path], check=True)
+                return True
+            except Exception:
+                pass
 
         # 3. Pygame 폴백
         try:

@@ -31,14 +31,15 @@ def read_temperature_humidity():
     global _sim_temp, _sim_hum
     if GROVE_AVAILABLE:
         try:
+            import math
             # 0: DHT11 (파란색 센서), 1: DHT22 (흰색 센서)
             [temp, hum] = grovepi.dht(PIN_DHT_SENSOR, 0)
-            if not (temp == -1 or hum == -1):
+            if not (temp == -1 or hum == -1 or math.isnan(temp) or math.isnan(hum) or temp <= 0 or hum <= 0):
                 return round(float(temp), 1), round(float(hum), 1)
         except Exception as e:
             print(f"[Sensor Error] DHT 온습도 읽기 실패: {e}")
     
-    # 가상 시뮬레이션 모드 (현실적인 미세 변동 생성)
+    # 센서 미연결 또는 초기화 중 시뮬레이션 값 반환
     _sim_temp += random.uniform(-0.3, 0.3)
     _sim_temp = max(18.0, min(32.0, _sim_temp))
     _sim_hum += random.uniform(-0.5, 0.5)
@@ -54,7 +55,8 @@ def read_light_level():
     if GROVE_AVAILABLE:
         try:
             val = grovepi.analogRead(PIN_LIGHT_SENSOR)
-            return int(val)
+            if val is not None and 0 <= val <= 2000:
+                return int(val)
         except Exception as e:
             print(f"[Sensor Error] 조도 센서 읽기 실패: {e}")
             

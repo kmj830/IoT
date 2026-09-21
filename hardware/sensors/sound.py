@@ -18,9 +18,12 @@ def read_sound_level():
     if GROVE_AVAILABLE:
         try:
             val = grovepi.analogRead(PIN_SOUND_SENSOR)
-            # Grove 사운드 센서 아날로그(0~1023) 값을 대략적인 dB(30~100)로 맵핑
-            db = 30 + (val / 1023.0) * 70.0
-            return int(round(db))
+            if val is not None and 0 <= val <= 1023:
+                # 캘리브레이션: 평상시 10~25 (35dB 조용한 실내), 박수/소음 시 200~800 (70~90dB)
+                if val <= 25:
+                    return 35 + int(val * 0.3)
+                else:
+                    return min(95, 42 + int((val / 700.0) * 50))
         except Exception as e:
             print(f"[Sensor Error] 사운드 센서 읽기 실패: {e}")
 

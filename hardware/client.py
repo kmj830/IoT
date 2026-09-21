@@ -72,7 +72,7 @@ class DogMateEdgeClient:
 
         url = f"{self.api_url}/api/v1/devices/telemetry"
         try:
-            res = requests.post(url, json=payload, timeout=6)
+            res = requests.post(url, json=payload, timeout=12)
             if res.status_code in [200, 201]:
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] 📊 [Telemetry] 🌡️ {data['temperature']}℃ | 💧 {data['humidity']}% | ☀️ {data['light_level']}Lux | 🍖 {data['treat_percent']}%{night_str} 전송 완료")
                 return True
@@ -194,6 +194,8 @@ class DogMateEdgeClient:
         elif cmd_type == "PLAY_VOICE":
             voice_url = payload.get("voice_url") if isinstance(payload, dict) else None
             if voice_url:
+                if voice_url.startswith("/"):
+                    voice_url = f"{self.api_url}{voice_url}"
                 success = play_audio_file(voice_url)
             else:
                 print("❌ [Command Error] 음성 URL이 없습니다.")
@@ -271,6 +273,7 @@ if __name__ == "__main__":
     parser.add_argument("--url", type=str, default=API_BASE_URL, help="클라우드 백엔드 API URL")
     parser.add_argument("--cloud", action="store_true", help="배포된 Google Cloud Run 주소 강제 적용")
     parser.add_argument("--local", action="store_true", help="로컬 서버(http://localhost:5001) 적용")
+    parser.add_argument("--test-telemetry", action="store_true", help="센서 텔레메트리 수집 및 전송 즉시 테스트")
     parser.add_argument("--test-bark", action="store_true", help="이상 짖음 감지 및 사진 업로드 즉시 테스트")
     parser.add_argument("--test-feed", action="store_true", help="간식 서보모터 투출 즉시 테스트")
     parser.add_argument("--test-pacing", action="store_true", help="현관문 배회(ROI) 감지 및 스냅샷 업로드 즉시 테스트")
@@ -286,7 +289,10 @@ if __name__ == "__main__":
 
     client = DogMateEdgeClient(api_url=target_url)
 
-    if args.test_bark:
+    if args.test_telemetry:
+        print("🧪 [Test Mode] 센서 텔레메트리 수집 및 전송 단독 테스트 실행")
+        client.send_telemetry()
+    elif args.test_bark:
         print("🧪 [Test Mode] 짖음 감지 + 카메라 캡처 + GCS/FCM 업로드 단독 테스트 실행")
         client.report_bark_event(sound_db=82, confidence=0.92)
     elif args.test_pacing:

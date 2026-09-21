@@ -155,7 +155,8 @@ class DeviceTelemetry(Resource):
                 row = cur.fetchone()
                 
             return {
-                "status": "recorded",
+                "status": "success",
+                "message": "recorded",
                 "telemetry_id": row["id"],
                 "device_id": device_id,
                 "recorded_at": row["timestamp"].isoformat()
@@ -238,8 +239,9 @@ class DeviceBarkEvent(Resource):
             send_bark_alert(device_id, sound_db or 70, confidence or 0.8, signed_url)
             
             return {
+                "status": "success",
                 "event_id": row["id"],
-                "status": "alert_processed",
+                "alert_processed": True,
                 "device_id": device_id,
                 "sound_db": sound_db,
                 "confidence": confidence,
@@ -263,6 +265,13 @@ class DevicePendingCommands(Resource):
         
         try:
             with get_db() as cur:
+                # 하드웨어 폴링 시에도 하트비트 및 온라인 상태 자동 갱신 (Section 4.1 연동)
+                cur.execute("""
+                    UPDATE devices
+                    SET status = 'online', last_heartbeat = NOW()
+                    WHERE device_id = %s;
+                """, (device_id,))
+
                 cur.execute("""
                     SELECT id, command_type, payload, created_at
                     FROM device_commands
@@ -307,7 +316,11 @@ class DeviceCommandAck(Resource):
                     SET status = %s, executed_at = NOW()
                     WHERE id = %s AND device_id = %s;
                 """, (status, cmd_id, device_id))
-            return {"status": "acknowledged", "command_id": cmd_id}, 200
+            return {
+                "status": "success",
+                "acknowledged": True,
+                "command_id": cmd_id
+            }, 200
         except Exception as e:
             return {"error": str(e)}, 500
 
@@ -361,10 +374,20 @@ class AppStatus(Resource):
                     "image_url": generate_signed_url(bark["gcs_image_url"])
                 }
             
+            # 하드웨어 연동 규격: 최근 90초 이내 하트비트/폴링 수신 여부로 온라인 상태 동적 판별
+            is_online = False
+            if device and device.get("last_heartbeat"):
+                hb = device["last_heartbeat"]
+                now_utc = datetime.now(timezone.utc)
+                if hb.tzinfo is None:
+                    hb = hb.replace(tzinfo=timezone.utc)
+                diff_sec = (now_utc - hb).total_seconds()
+                is_online = (diff_sec <= 90) and (device.get("status") != 'offline')
+
             return {
                 "device_id": device["device_id"],
                 "name": device["name"],
-                "online": device["status"] == 'online',
+                "online": is_online,
                 "last_heartbeat": device["last_heartbeat"].isoformat() if device["last_heartbeat"] else None,
                 "telemetry": {
                     "temperature": telemetry["temperature"] if telemetry else None,

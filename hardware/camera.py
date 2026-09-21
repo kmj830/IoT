@@ -109,13 +109,13 @@ def generate_simulated_pet_image(event_type="bark", detail="") -> bytes:
         # 짖음 말풍선
         draw.rectangle([(380, 140), (520, 190)], fill=(255, 255, 255), outline=(231, 76, 60), width=2)
         draw.polygon([(380, 175), (360, 190), (385, 185)], fill=(255, 255, 255))
-        draw.text((400, 155), "멍! 멍! (Bark!)", fill=(231, 76, 60))
+        draw.text((400, 155), "BARK! BARK!", fill=(231, 76, 60))
         alert_title = "Alert: Bark Detected (YAMNet AI)"
 
     # 상단 타임스탬프 및 메타데이터 배너
     draw.rectangle([(0, 0), (width, 36)], fill=(44, 62, 80))
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    draw.text((15, 10), f"🐶 DogMate Live Camera | {now_str} | {alert_title}", fill=(255, 255, 255))
+    draw.text((15, 10), f"[DogMate Live Camera] | {now_str} | {alert_title}", fill=(255, 255, 255))
 
     # 하단 캡션
     draw.text((15, height - 25), "[DogMate RPi 3B Edge AI] Separation Anxiety Monitor", fill=(100, 100, 100))
