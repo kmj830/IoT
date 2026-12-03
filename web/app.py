@@ -458,28 +458,6 @@ class AppVoice(Resource):
             return {"error": "device_id와 voice 파일이 모두 필요합니다."}, 400
         
         voice_bytes = voice_file.read()
-        # 테스트용 로컬 저장 (프로젝트/testsound/YYYY-MM-DD_HH-MM-SS.ext)
-        testsound_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "testsound")
-        os.makedirs(testsound_dir, exist_ok=True)
-        if voice_bytes[:4] == b"RIFF":
-            ext = ".wav"
-        elif b"ftyp" in voice_bytes[:16]:
-            ext = ".m4a"
-        elif voice_bytes[:3] == b"ID3" or voice_bytes[:2] in (b"\xff\xfb", b"\xff\xf3"):
-            ext = ".mp3"
-        else:
-            _, orig_ext = os.path.splitext(voice_file.filename or "")
-            ext = orig_ext if orig_ext else ".wav"
-        ts_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-        saved_path = os.path.join(testsound_dir, f"{ts_name}{ext}")
-        suffix = 1
-        while os.path.exists(saved_path):
-            saved_path = os.path.join(testsound_dir, f"{ts_name}_{suffix}{ext}")
-            suffix += 1
-        with open(saved_path, "wb") as tf:
-            tf.write(voice_bytes)
-        print(f"🎙️ [AppVoice] 테스트 음성 저장 완료: {saved_path} ({len(voice_bytes)} bytes)", flush=True)
-
         filename = f"voices/{device_id}/{uuid.uuid4().hex}.wav"
         try:
             upload_bytes_to_gcs(voice_bytes, filename, content_type="audio/wav")
@@ -497,8 +475,7 @@ class AppVoice(Resource):
                 "success": True,
                 "message": "음성 파일이 안전하게 업로드되었으며 재생 명령이 대기열에 등록되었습니다.",
                 "command_id": cmd_row["id"],
-                "voice_url": voice_url,
-                "saved_test_file": saved_path
+                "voice_url": voice_url
             }, 200
         except Exception as e:
             return {"error": str(e)}, 500

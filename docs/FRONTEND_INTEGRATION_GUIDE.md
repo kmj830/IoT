@@ -246,7 +246,7 @@ class DogMateApi {
 프론트엔드 개발 시 라즈베리파이 실물이 없어도, IoT 백엔드 저장소의 시뮬레이터를 켜두면 **앱 화면에서 [간식 주기]를 누를 때마다 터미널에서 실시간으로 서보모터가 반응**하는 것을 보면서 개발할 수 있습니다:
 
 ```bash
-cd /Users/minjung/Dev/univ/IoT
+cd <프로젝트-루트-경로>
 .venv/bin/python hardware/simulate.py
 # 7번(연속 가동 모드) 선택
 ```
