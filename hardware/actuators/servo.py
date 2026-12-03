@@ -42,9 +42,9 @@ def dispense_treat(amount=1):
                 pi.set_servo_pulsewidth(SERVO_GPIO_PIN, 500)  # 0도
                 time.sleep(0.3)
                 for idx in range(amount):
-                    print(f"[{_now()}] 🔓 [Servo 상태] 열림! (180° 배출구 개방, pulse=2400µs) [{idx+1}/{amount}]", flush=True)
+                    print(f"[{_now()}] 🔓 [Servo 상태] 열림! (180° 배출구 개방, pulse=2400µs, 2.0초 유지) [{idx+1}/{amount}]", flush=True)
                     pi.set_servo_pulsewidth(SERVO_GPIO_PIN, 2400)  # 180도 열림
-                    time.sleep(0.7)
+                    time.sleep(2.0)
                     print(f"[{_now()}] 🔒 [Servo 상태] 닫힘! (0° 원위치 복귀, pulse=500µs) [{idx+1}/{amount}]", flush=True)
                     pi.set_servo_pulsewidth(SERVO_GPIO_PIN, 500)   # 0도 닫힘
                     time.sleep(0.5)
@@ -74,9 +74,9 @@ def dispense_treat(amount=1):
             time.sleep(0.3)
 
             for idx in range(amount):
-                print(f"[{_now()}] 🔓 [Servo 상태] 열림! (180° 배출구 개방, duty=12.5%) [{idx+1}/{amount}]", flush=True)
+                print(f"[{_now()}] 🔓 [Servo 상태] 열림! (180° 배출구 개방, duty=12.5%, 2.0초 유지) [{idx+1}/{amount}]", flush=True)
                 pwm.ChangeDutyCycle(12.5)
-                time.sleep(0.7)
+                time.sleep(2.0)
                 print(f"[{_now()}] 🔒 [Servo 상태] 닫힘! (0° 원위치 복귀, duty=2.5%) [{idx+1}/{amount}]", flush=True)
                 pwm.ChangeDutyCycle(2.5)
                 time.sleep(0.5)
@@ -95,8 +95,8 @@ def dispense_treat(amount=1):
             return False
 
     # 가상 시뮬레이션 모드 (맥북 / 개발 환경)
-    print(f"[{_now()}] 🔓 [Servo SIM] 열림! (180° 회전)", flush=True)
-    time.sleep(0.7)
+    print(f"[{_now()}] 🔓 [Servo SIM] 열림! (180° 회전, 2.0초 유지)", flush=True)
+    time.sleep(2.0)
     consume_treat_in_simulation(amount * 5)
     time.sleep(0.5)
     print(f"[{_now()}] 🔒 [Servo SIM] 닫힘! (0° 복귀 완료)", flush=True)
