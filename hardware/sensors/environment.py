@@ -112,7 +112,7 @@ def read_treat_level_percent():
     간식 잔여량 비율(0~100%)로 환산합니다.
     (0cm 타임아웃 노이즈 필터링 + 3회 중앙값 보정 내장)
     """
-    global _sim_treat, _last_valid_treat_pct
+    global _last_valid_treat_pct
     if GROVE_AVAILABLE:
         try:
             valid_reads = []
