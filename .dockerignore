@@ -16,6 +16,7 @@ secrets/
 *.json
 *.pdf
 docs/
+frontend/
 .idea
 .vscode
 *.iml

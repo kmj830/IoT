@@ -7,11 +7,11 @@
 ## 🌐 1. 서버 접속 기본 정보
 
 * **프로덕션 API 서버 주소**:  
-  `https://dogmate-backend-1089229092493.us-central1.run.app`
+  `https://acetone-suffocate-uncombed.ngrok-free.dev`
 * **대화형 Swagger API 문서**:  
-  [https://dogmate-backend-1089229092493.us-central1.run.app/docs](https://dogmate-backend-1089229092493.us-central1.run.app/docs)
+  [https://acetone-suffocate-uncombed.ngrok-free.dev/docs](https://acetone-suffocate-uncombed.ngrok-free.dev/docs)
 * **OpenAPI 3.0 스키마 (JSON)**:  
-  `https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/swagger.json`
+  `https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/swagger.json`
 * **기본 디바이스 식별자 (Device ID)**: `dogmate-rpi3b-01`
 * **CORS 설정**: 전 엔드포인트 `CORS(*)` 허용 완료 (어떤 프레임워크/플랫폼에서 호출하든 교차 출처 차단 없음)
 
@@ -35,5 +35,5 @@
 백엔드 API 및 서비스 기획 문서는 'docs/for_frontend/' 폴더에 정리되어 있습니다:
 - 'docs/for_frontend/SERVICE_REQUIREMENTS.md'의 화면 기획과 유저 플로우를 참고하여 UI를 구성해주세요.
 - 'docs/for_frontend/API_SPECIFICATION.md'의 REST API 규격에 맞춰 서버와 통신하는 클라이언트를 구현해주세요.
-서버는 Google Cloud Run(https://dogmate-backend-1089229092493.us-central1.run.app)에 배포되어 즉시 통신이 가능한 상태입니다.
+서버는 로컬 백엔드 서버(ngrok)(https://acetone-suffocate-uncombed.ngrok-free.dev)에 배포되어 즉시 통신이 가능한 상태입니다.
 ```

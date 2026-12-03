@@ -59,3 +59,24 @@ instance/
 # 운영체제 (OS) 파일
 .DS_Store
 Thumbs.db
+
+# iOS / Xcode (frontend/)
+frontend/**/xcuserdata/
+frontend/**/*.xcuserstate
+frontend/**/DerivedData/
+frontend/build/
+frontend/.swiftpm/
+
+# 런타임 로그 및 업로드/테스트 미디어
+*.log
+web/static/uploads/
+testsound/
+testphoto/
+scratch/
+
+# 로컬 에이전트 스킬 설정
+skills/
+frontend/skills/
+frontend/.agents/
+frontend/skills-lock.json
+

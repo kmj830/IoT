@@ -1,6 +1,6 @@
 # 🐶 DogMate 하드웨어-백엔드 연동 명세서 (Hardware-to-Backend Integration Spec)
 > **대상**: 백엔드 개발 AI 및 백엔드 엔지니어  
-> **목적**: 라즈베리파이 3B+ 엣지 클라이언트(`hardware/client.py`)와 클라우드 백엔드(Flask / Cloud Run) 간의 데이터 교환 규격, 주기, 페이로드 명세 안내
+> **목적**: 라즈베리파이 3B+ 엣지 클라이언트(`hardware/client.py`)와 클라우드 백엔드(Flask / 백엔드 서버(ngrok)) 간의 데이터 교환 규격, 주기, 페이로드 명세 안내
 
 ---
 
@@ -9,8 +9,8 @@
 * **디바이스 ID (`device_id`)**: `dogmate-rpi3b-01` (기본값, `.env`로 변경 가능)
 * **하드웨어 사양**: Raspberry Pi 3B+ (Debian 11 Bullseye 32-bit armv7l) + GrovePi+ 쉴드
 * **네트워크 연동 방식**: 
-  * 라즈베리파이가 백엔드 서버(`https://dogmate-backend-1089229092493.us-central1.run.app`)로 **Outbound HTTP REST / Polling** 방식으로 통신합니다. (포트포워딩, 고정 공인 IP 불필요)
-* **타임아웃 설정**: Cloud Run 컨테이너 콜드 스타트(Cold Start)를 고려하여 하드웨어 클라이언트는 기본 **12초 타임아웃**으로 요청합니다.
+  * 라즈베리파이가 백엔드 서버(`https://acetone-suffocate-uncombed.ngrok-free.dev`)로 **Outbound HTTP REST / Polling** 방식으로 통신합니다. (포트포워딩, 고정 공인 IP 불필요)
+* **타임아웃 설정**: 백엔드 서버(ngrok) 컨테이너 콜드 스타트(Cold Start)를 고려하여 하드웨어 클라이언트는 기본 **12초 타임아웃**으로 요청합니다.
 
 ---
 

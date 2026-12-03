@@ -7,10 +7,10 @@
 
 ## 🌐 1. 공통 환경 및 헤더
 
-* **Production Base URL**: `https://dogmate-backend-1089229092493.us-central1.run.app`
+* **Production Base URL**: `https://acetone-suffocate-uncombed.ngrok-free.dev`
 * **Local Development Base URL**: `http://localhost:5001`
-* **Interactive Swagger UI**: `https://dogmate-backend-1089229092493.us-central1.run.app/docs`
-* **OpenAPI 3.0 Schema**: `https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/swagger.json`
+* **Interactive Swagger UI**: `https://acetone-suffocate-uncombed.ngrok-free.dev/docs`
+* **OpenAPI 3.0 Schema**: `https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/swagger.json`
 * **기본 Target Device ID**: `dogmate-rpi3b-01`
 * **CORS**: `Access-Control-Allow-Origin: *` 적용 완료 (모든 출처 통신 허용)
 
@@ -27,7 +27,7 @@
   * `device_id` (string, 필수): 조회할 디바이스 식별자 (기본값: `dogmate-rpi3b-01`)
 * **cURL Example**:
   ```bash
-  curl -X GET "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/status?device_id=dogmate-rpi3b-01"
+  curl -X GET "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/status?device_id=dogmate-rpi3b-01"
   ```
 * **Success Response (`200 OK`)**:
   ```json
@@ -76,7 +76,7 @@
   ```
 * **cURL Example**:
   ```bash
-  curl -X POST "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/feed" \
+  curl -X POST "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/feed" \
        -H "Content-Type: application/json" \
        -d '{"device_id": "dogmate-rpi3b-01", "amount": 1}'
   ```
@@ -103,7 +103,7 @@
   * `voice` (binary file, 필수): 녹음된 오디오 파일 (`.wav` 권장, `.m4a` / `.mp3` 가능)
 * **cURL Example**:
   ```bash
-  curl -X POST "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/voice" \
+  curl -X POST "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/voice" \
        -F "device_id=dogmate-rpi3b-01" \
        -F "voice=@my_voice.wav;type=audio/wav"
   ```
@@ -129,7 +129,7 @@ YAMNet AI 짖음 감지 및 비전 AI 현관문 배회(ROI) 감지 이력을 역
   * `limit` (int, 선택): 조회할 이벤트 수 (기본값: `10`)
 * **cURL Example**:
   ```bash
-  curl -X GET "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/events?device_id=dogmate-rpi3b-01&limit=10"
+  curl -X GET "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/events?device_id=dogmate-rpi3b-01&limit=10"
   ```
 * **Success Response (`200 OK`)**:
   ```json
@@ -166,10 +166,10 @@ YAMNet AI 짖음 감지 및 비전 AI 현관문 배회(ROI) 감지 이력을 역
 
 * **Method**: `GET`
 * **Path**: `/api/v1/app/photos/<path:blob_name>`
-* **Full URL Pattern**: `https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/photos/...`
+* **Full URL Pattern**: `https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/photos/...`
 * **cURL Example**:
   ```bash
-  curl -X GET "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/photos/events/dogmate-rpi3b-01/bark_4.jpg" \
+  curl -X GET "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/photos/events/dogmate-rpi3b-01/bark_4.jpg" \
        -o snapshot.jpg
   ```
 * **Success Response (`200 OK`)**:
@@ -189,7 +189,7 @@ YAMNet AI 짖음 감지 및 비전 AI 현관문 배회(ROI) 감지 이력을 역
   * `limit` (int, 선택): 조회 포인트 수 (기본값: `30`)
 * **cURL Example**:
   ```bash
-  curl -X GET "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/telemetry/history?device_id=dogmate-rpi3b-01&limit=30"
+  curl -X GET "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/telemetry/history?device_id=dogmate-rpi3b-01&limit=30"
   ```
 * **Success Response (`200 OK`)**:
   ```json
@@ -225,7 +225,7 @@ YAMNet AI 짖음 감지 및 비전 AI 현관문 배회(ROI) 감지 이력을 역
     "notification": {
       "title": "🚨 [멍메이트 경보] 반려견 이상 짖음 감지!",
       "body": "소음 84dB (AI 신뢰도 91%). 현장 사진을 확인하세요.",
-      "image": "https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/photos/events/..."
+      "image": "https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/photos/events/..."
     },
     "data": {
       "type": "BARK_ALERT",

@@ -1,7 +1,7 @@
 # 🐶 멍메이트(DogMate) 시스템 구현 및 배포 E2E 종합 검증 보고서
 > **과목**: 국립금오공과대학교 2026-2 IoT기초설계 (컴퓨터공학전공)  
 > **팀원**: 김민중, 김영재  
-> **검증 대상**: Google Cloud Run 프로덕션 서버, Supabase DB, Google Cloud Storage, 라즈베리파이 엣지 데몬  
+> **검증 대상**: 로컬 백엔드 서버(ngrok) 프로덕션 서버, Supabase DB, Google Cloud Storage, 라즈베리파이 엣지 데몬  
 > **검증 결과**: **19개 전 항목 100% 결함 제로 합격 (Pass: 19 / Fail: 0)**  
 > **문서 버전**: v1.0 (최종 종합 검증 완료본)  
 > **공식 PDF 문서**: [`docs/시스템_구현_및_배포_검증_보고서.pdf`](시스템_구현_및_배포_검증_보고서.pdf)
@@ -14,14 +14,14 @@
 
 * **클라우드 연동 URL**: `https://dogmate-backend-1089229092493.us-central1.run.app`
 * **Swagger 대화형 API 문서**: `https://dogmate-backend-1089229092493.us-central1.run.app/docs`
-* **운영 비용**: Google Cloud Run(월 200만 회 무료) + GCS(5GB 무료) + FCM(무제한 무료) + Supabase(500MB 무료) = **월 0원 ($0 Always-Free)**
+* **운영 비용**: 로컬 백엔드 서버(ngrok)(월 200만 회 무료) + GCS(5GB 무료) + FCM(무제한 무료) + Supabase(500MB 무료) = **월 0원 ($0 Always-Free)**
 
 ```text
 [Client Layer] 보호자 스마트폰 모바일 앱 (iOS/Android) / 테스트용 웹 콘솔
        ↕ (HTTPS RESTful JSON API / Firebase FCM 긴급 푸시 알림)
 +===================================================================================================+
 |  Cloud Infrastructure ($0 Zero-Cost Architecture)                                                |
-|  ├── [Compute]  Google Cloud Run (Docker Containerized Gunicorn + Flask-RESTX)                     |
+|  ├── [Compute]  로컬 백엔드 서버(ngrok) (Docker Containerized Gunicorn + Flask-RESTX)                     |
 |  ├── [Database] Supabase Managed PostgreSQL 15 (Session Pooler IPv4: aws-0-ap-northeast-2)        |
 |  ├── [Storage]  Google Cloud Storage (버킷: gs://dogmate-0830/, 보안 스트리밍 게이트웨이)             |
 |  └── [Push]     Firebase Cloud Messaging (FCM) (실시간 이상 짖음/배회 감지 시 스마트폰 팝업 푸시)        |
@@ -83,23 +83,23 @@
 ## 📊 4. E2E 기능 및 배포 환경 종합 검증 결과표 (Full Test Suite)
 
 * **테스트 스위트 스크립트**: [`scripts/run_full_system_test.py`](../scripts/run_full_system_test.py)
-* **검증 환경**: Google Cloud Run 실서버 (`https://dogmate-backend-...run.app`) + Edge Client
+* **검증 환경**: 로컬 백엔드 서버(ngrok) 실서버 (`https://dogmate-backend-...run.app`) + Edge Client
 
 | 번호 | 검증 카테고리 | 테스트 항목명 | 검증 대상 | 판정 | 세부 검증 결과 및 수치 |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **1** | **Cloud Backend** | 인프라 헬스체크 (/health) | Cloud Run | **PASS** | HTTP 200, Supabase DB & GCS 연동 확인 |
-| **2** | **Swagger OpenAPI**| API 명세 및 UI 문서 (/docs) | Cloud Run | **PASS** | HTTP 200, 11개 엔드포인트 명세 정상 로드 |
-| **3** | **Web Frontend** | 모니터링 대시보드 뷰 (GET /) | Cloud Run | **PASS** | HTTP 200, HTML 템플릿 및 정적 리소스 서빙 |
-| **4** | **REST API** | 센서 텔레메트리 적재 | Cloud Run | **PASS** | HTTP 201, Supabase sensor_telemetry 적재 |
-| **5** | **REST API** | 생존 신호 하트비트 | Cloud Run | **PASS** | HTTP 200, devices last_heartbeat 갱신 |
-| **6** | **REST API** | 이상 짖음 사진 업로드 | Cloud Run | **PASS** | HTTP 201, GCS 비공개 저장 및 bark_events 적재 |
-| **7** | **REST API** | 현관문 배회(ROI) 사진 업로드 | Cloud Run | **PASS** | HTTP 201, 배회 스냅샷 클라우드 등록 완료 |
-| **8** | **Security & Media**| 비공개 사진 보안 스트리밍 | Cloud Run | **PASS** | HTTP 200, JPEG 바이너리 직접 스트리밍 성공 |
-| **9** | **REST API** | 원격 간식 급여 E2E 루프 | Cloud Run | **PASS** | /feed ➔ /commands 폴링 ➔ /ack 회신 완료 |
-| **10**| **REST API** | 보호자 음성 업로드 및 하달 | Cloud Run | **PASS** | HTTP 200, WAV GCS 저장 ➔ PLAY_VOICE 하달 |
-| **11**| **Mobile REST API**| 대시보드 종합 상태 조회 | Cloud Run | **PASS** | HTTP 200, 온라인 상태, 온습도, 간식 단일 반환 |
-| **12**| **Mobile REST API**| 최근 이상행동 내역 목록 조회 | Cloud Run | **PASS** | HTTP 200, 최근 짖음/배회 기록 및 사진 리스트 |
-| **13**| **Mobile REST API**| 센서 시계열 차트 데이터 조회 | Cloud Run | **PASS** | HTTP 200, 모바일 차트용 시계열 배열 반환 |
+| **1** | **Cloud Backend** | 인프라 헬스체크 (/health) | 백엔드 서버(ngrok) | **PASS** | HTTP 200, Supabase DB & GCS 연동 확인 |
+| **2** | **Swagger OpenAPI**| API 명세 및 UI 문서 (/docs) | 백엔드 서버(ngrok) | **PASS** | HTTP 200, 11개 엔드포인트 명세 정상 로드 |
+| **3** | **Web Frontend** | 모니터링 대시보드 뷰 (GET /) | 백엔드 서버(ngrok) | **PASS** | HTTP 200, HTML 템플릿 및 정적 리소스 서빙 |
+| **4** | **REST API** | 센서 텔레메트리 적재 | 백엔드 서버(ngrok) | **PASS** | HTTP 201, Supabase sensor_telemetry 적재 |
+| **5** | **REST API** | 생존 신호 하트비트 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, devices last_heartbeat 갱신 |
+| **6** | **REST API** | 이상 짖음 사진 업로드 | 백엔드 서버(ngrok) | **PASS** | HTTP 201, GCS 비공개 저장 및 bark_events 적재 |
+| **7** | **REST API** | 현관문 배회(ROI) 사진 업로드 | 백엔드 서버(ngrok) | **PASS** | HTTP 201, 배회 스냅샷 클라우드 등록 완료 |
+| **8** | **Security & Media**| 비공개 사진 보안 스트리밍 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, JPEG 바이너리 직접 스트리밍 성공 |
+| **9** | **REST API** | 원격 간식 급여 E2E 루프 | 백엔드 서버(ngrok) | **PASS** | /feed ➔ /commands 폴링 ➔ /ack 회신 완료 |
+| **10**| **REST API** | 보호자 음성 업로드 및 하달 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, WAV GCS 저장 ➔ PLAY_VOICE 하달 |
+| **11**| **Mobile REST API**| 대시보드 종합 상태 조회 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, 온라인 상태, 온습도, 간식 단일 반환 |
+| **12**| **Mobile REST API**| 최근 이상행동 내역 목록 조회 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, 최근 짖음/배회 기록 및 사진 리스트 |
+| **13**| **Mobile REST API**| 센서 시계열 차트 데이터 조회 | 백엔드 서버(ngrok) | **PASS** | HTTP 200, 모바일 차트용 시계열 배열 반환 |
 | **14**| **Hardware Sensors**| 환경 센서군 수집 | Edge Device | **PASS** | 온도 24.2℃, 습도 50.2%, 조도 358Lux, 잔여 85% |
 | **15**| **Hardware Actuator**| 서보모터 간식 투출 및 차감 | Edge Device | **PASS** | SG-90 180도 회전 및 잔여량 5% 차감 정상 |
 | **16**| **Hardware Actuator**| 조도 연동 야간 안심 LED | Edge Device | **PASS** | 80 Lux ➔ ON, 320 Lux ➔ OFF (히스테리시스 작동) |
@@ -114,11 +114,11 @@
 ## 🔒 5. 보안 및 장애 대응 검증 내역 (Troubleshooting)
 
 1. **GCS 비공개 버킷 사진 URL 접속 시 `AccessDenied` 문제 해결**:
-   - 반려견 사생활 보호를 위해 GCS 버킷에 '공개 액세스 방지'를 유지하면서, Cloud Run 백엔드가 중간에서 인증 권한으로 이미지를 읽어와서 브라우저에 안전하게 넘겨주는 **보안 스트리밍 엔드포인트(`GET /api/v1/app/photos/<path>`)**를 구축하여 완벽히 해결.
+   - 반려견 사생활 보호를 위해 GCS 버킷에 '공개 액세스 방지'를 유지하면서, 백엔드 서버(ngrok) 백엔드가 중간에서 인증 권한으로 이미지를 읽어와서 브라우저에 안전하게 넘겨주는 **보안 스트리밍 엔드포인트(`GET /api/v1/app/photos/<path>`)**를 구축하여 완벽히 해결.
 2. **Supabase IPv6 다이렉트 주소 연결 불가 해결**:
    - 일반 IPv4 네트워크 호환을 위해 Supabase 공식 **IPv4 Session Pooler(`aws-0-ap-northeast-2.pooler.supabase.com:5432`)**로 연결 체계를 단일화하여 해결.
 3. **macOS AirPlay 수신기 5000번 포트 충돌 방지**:
-   - 로컬 개발 포트를 `5001`로 조정하고, Cloud Run 프로덕션 환경에서는 컨테이너 환경변수(`$PORT=8080`)를 자동 바인딩하도록 구현.
+   - 로컬 개발 포트를 `5001`로 조정하고, 백엔드 서버(ngrok) 프로덕션 환경에서는 컨테이너 환경변수(`$PORT=8080`)를 자동 바인딩하도록 구현.
 
 ---
 

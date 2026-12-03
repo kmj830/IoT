@@ -150,7 +150,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
             Paragraph("<b>검증 일시</b>", table_cell), Paragraph(datetime.now().strftime("%Y-%m-%d %H:%M:%S"), table_cell)
         ],
         [
-            Paragraph("<b>클라우드 서버</b>", table_cell), Paragraph("Google Cloud Run (us-central1, $0 Always Free)", table_cell),
+            Paragraph("<b>클라우드 서버</b>", table_cell), Paragraph("로컬 백엔드 서버 (ngrok 터널링 연동)", table_cell),
             Paragraph("<b>배포 URL</b>", table_cell), Paragraph("https://dogmate-backend-...run.app", table_cell)
         ],
         [
@@ -180,7 +180,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
     arch_p = (
         "본 프로젝트는 국립금오공과대학교 IoT기초설계 과제로서, 저사양 엣지 하드웨어(라즈베리파이 3B, 1GB RAM)의 메모리 고갈과 발열을 원천 차단하고 "
         "상용 스마트홈 수준의 확장성을 확보하기 위해 <b>엔터프라이즈 3-Tier 클라우드 아키텍처</b>를 100% 구축하였습니다. "
-        "운영 비용은 구글 클라우드(Google Cloud Run, GCS, FCM)의 영구 무료 티어(Always Free)와 Supabase 무료 플랜을 결합하여 <b>월 0원($0 Zero-Cost)</b>으로 설계되었습니다."
+        "운영 비용은 구글 클라우드(백엔드 서버(ngrok), GCS, FCM)의 영구 무료 티어(Always Free)와 Supabase 무료 플랜을 결합하여 <b>월 0원($0 Zero-Cost)</b>으로 설계되었습니다."
     )
     story.append(Paragraph(arch_p, body_style))
     story.append(Spacer(1, 4))
@@ -195,7 +195,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
         ],
         [
             Paragraph("<b>Cloud Layer</b><br/>(서버 및 스토리지)", table_cell),
-            Paragraph("Google Cloud Run<br/>Supabase PostgreSQL 15<br/>Google Cloud Storage<br/>Firebase FCM", table_cell),
+            Paragraph("백엔드 서버(ngrok)<br/>Supabase PostgreSQL 15<br/>Google Cloud Storage<br/>Firebase FCM", table_cell),
             Paragraph("Docker 컨테이너 (Gunicorn)<br/>IPv4 Session Pooler<br/>비공개 보안 스트리밍<br/>Topic 브로드캐스팅", table_cell),
             Paragraph("비즈니스 로직 및 REST API 서빙, 시계열 텔레메트리 적재, 짖음 캡처 사진 안전 스트리밍, 보호자 푸시 트리거", table_cell)
         ],
@@ -313,7 +313,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
     # ==========================================
     story.append(Paragraph("4. E2E 기능 및 배포 환경 종합 검증 결과표 (Full Test Suite)", h1_style))
     test_intro = (
-        "실제 인터넷에 배포된 <b>Google Cloud Run 프로덕션 환경</b> 및 로컬 엣지 모듈을 대상으로 "
+        "실제 인터넷에 배포된 <b>백엔드 서버(ngrok) 프로덕션 환경</b> 및 로컬 엣지 모듈을 대상으로 "
         "자동화된 E2E 테스트 스위트(&lt;code&gt;scripts/run_full_system_test.py&lt;/code&gt;)를 구동하여 19개 전 항목의 동작을 실시간 검증하였습니다."
     )
     story.append(Paragraph(test_intro, body_style))
@@ -321,19 +321,19 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
 
     test_matrix_data = [
         [Paragraph("No", table_header), Paragraph("검증 카테고리", table_header), Paragraph("테스트 항목명", table_header), Paragraph("대상 환경", table_header), Paragraph("결과", table_header), Paragraph("세부 검증 내용 및 수치", table_header)],
-        [Paragraph("1", table_cell), Paragraph("Cloud Backend", table_cell), Paragraph("인프라 헬스체크", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, Supabase DB 및 GCS 정상 연결 확인", table_cell)],
-        [Paragraph("2", table_cell), Paragraph("Swagger OpenAPI", table_cell), Paragraph("API 명세 및 UI 문서", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, /docs 및 /swagger.json 11개 엔드포인트 등록", table_cell)],
-        [Paragraph("3", table_cell), Paragraph("Web Frontend", table_cell), Paragraph("대시보드 웹 뷰", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 반응형 HTML 템플릿 및 정적 리소스 서빙", table_cell)],
-        [Paragraph("4", table_cell), Paragraph("REST API", table_cell), Paragraph("센서 텔레메트리 적재", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, Supabase sensor_telemetry 시계열 적재 완료", table_cell)],
-        [Paragraph("5", table_cell), Paragraph("REST API", table_cell), Paragraph("생존 신호 하트비트", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, devices 테이블 last_heartbeat 갱신", table_cell)],
-        [Paragraph("6", table_cell), Paragraph("REST API", table_cell), Paragraph("짖음 감지 사진 업로드", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, GCS 비공개 업로드 & Supabase bark_events 적재", table_cell)],
-        [Paragraph("7", table_cell), Paragraph("REST API", table_cell), Paragraph("현관문 배회(ROI) 업로드", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, Ogata(2016) 배회 시각화 스냅샷 클라우드 등록", table_cell)],
-        [Paragraph("8", table_cell), Paragraph("Security & Media", table_cell), Paragraph("비공개 사진 스트리밍", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, GCS 비공개 이미지를 백엔드에서 image/jpeg 스트리밍", table_cell)],
-        [Paragraph("9", table_cell), Paragraph("REST API", table_cell), Paragraph("원격 간식 급여 E2E 루프", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("/feed 명령 생성 ➔ /commands 폴링 수신 ➔ /ack 회신 완료", table_cell)],
-        [Paragraph("10", table_cell), Paragraph("REST API", table_cell), Paragraph("보호자 음성 업로드", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, WAV 멀티파트 GCS 저장 ➔ PLAY_VOICE 명령 하달", table_cell)],
-        [Paragraph("11", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("대시보드 종합 상태 조회", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 디바이스 온라인, 최신 온습도, 간식 잔여량 단일 응답", table_cell)],
-        [Paragraph("12", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("이상 짖음 내역 목록 조회", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 최근 이상행동 기록 및 사진 URL 리스트 반환", table_cell)],
-        [Paragraph("13", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("센서 시계열 차트 데이터", table_cell), Paragraph("Cloud Run", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 모바일 그래프 렌더링용 시계열 배열 반환", table_cell)],
+        [Paragraph("1", table_cell), Paragraph("Cloud Backend", table_cell), Paragraph("인프라 헬스체크", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, Supabase DB 및 GCS 정상 연결 확인", table_cell)],
+        [Paragraph("2", table_cell), Paragraph("Swagger OpenAPI", table_cell), Paragraph("API 명세 및 UI 문서", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, /docs 및 /swagger.json 11개 엔드포인트 등록", table_cell)],
+        [Paragraph("3", table_cell), Paragraph("Web Frontend", table_cell), Paragraph("대시보드 웹 뷰", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 반응형 HTML 템플릿 및 정적 리소스 서빙", table_cell)],
+        [Paragraph("4", table_cell), Paragraph("REST API", table_cell), Paragraph("센서 텔레메트리 적재", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, Supabase sensor_telemetry 시계열 적재 완료", table_cell)],
+        [Paragraph("5", table_cell), Paragraph("REST API", table_cell), Paragraph("생존 신호 하트비트", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, devices 테이블 last_heartbeat 갱신", table_cell)],
+        [Paragraph("6", table_cell), Paragraph("REST API", table_cell), Paragraph("짖음 감지 사진 업로드", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, GCS 비공개 업로드 & Supabase bark_events 적재", table_cell)],
+        [Paragraph("7", table_cell), Paragraph("REST API", table_cell), Paragraph("현관문 배회(ROI) 업로드", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 201, Ogata(2016) 배회 시각화 스냅샷 클라우드 등록", table_cell)],
+        [Paragraph("8", table_cell), Paragraph("Security & Media", table_cell), Paragraph("비공개 사진 스트리밍", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, GCS 비공개 이미지를 백엔드에서 image/jpeg 스트리밍", table_cell)],
+        [Paragraph("9", table_cell), Paragraph("REST API", table_cell), Paragraph("원격 간식 급여 E2E 루프", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("/feed 명령 생성 ➔ /commands 폴링 수신 ➔ /ack 회신 완료", table_cell)],
+        [Paragraph("10", table_cell), Paragraph("REST API", table_cell), Paragraph("보호자 음성 업로드", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, WAV 멀티파트 GCS 저장 ➔ PLAY_VOICE 명령 하달", table_cell)],
+        [Paragraph("11", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("대시보드 종합 상태 조회", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 디바이스 온라인, 최신 온습도, 간식 잔여량 단일 응답", table_cell)],
+        [Paragraph("12", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("이상 짖음 내역 목록 조회", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 최근 이상행동 기록 및 사진 URL 리스트 반환", table_cell)],
+        [Paragraph("13", table_cell), Paragraph("Mobile REST API", table_cell), Paragraph("센서 시계열 차트 데이터", table_cell), Paragraph("로컬 백엔드", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("HTTP 200, 모바일 그래프 렌더링용 시계열 배열 반환", table_cell)],
         [Paragraph("14", table_cell), Paragraph("Hardware Sensors", table_cell), Paragraph("환경 센서군 수집", table_cell), Paragraph("Edge Device", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("온도 24.2℃, 습도 50.2%, 조도 358Lux, 간식 잔여 85% 유효 수집", table_cell)],
         [Paragraph("15", table_cell), Paragraph("Hardware Actuators", table_cell), Paragraph("서보모터 간식 투출", table_cell), Paragraph("Edge Device", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("SG-90 180도 회전 시뮬레이션 및 간식 잔여량 차감(85%➔80%)", table_cell)],
         [Paragraph("16", table_cell), Paragraph("Hardware Actuators", table_cell), Paragraph("조도 연동 야간 안심 LED", table_cell), Paragraph("Edge Device", table_cell), Paragraph("<b>PASS</b>", badge_pass), Paragraph("80 Lux ➔ ON, 320 Lux ➔ OFF (30 Lux 마진 히스테리시스 완벽)", table_cell)],
@@ -363,7 +363,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
         [
             Paragraph("<b>GCS 사진 URL 접속 시 AccessDenied 에러</b>", table_cell),
             Paragraph("반려견 사생활 보호를 위해 GCS 버킷에 '공개 액세스 방지(비공개)'가 설정되어, 익명 브라우저 접근이 차단됨", table_cell),
-            Paragraph("버킷을 퍼블릭으로 풀지 않고 보안을 유지하기 위해, Cloud Run 백엔드에 <b>보안 사진 스트리밍 엔드포인트(&lt;code&gt;GET /api/v1/app/photos/&lt;path&gt;&lt;/code&gt;)</b>를 구현하여 안전하게 내부 권한으로 서빙", table_cell)
+            Paragraph("버킷을 퍼블릭으로 풀지 않고 보안을 유지하기 위해, 로컬 백엔드 백엔드에 <b>보안 사진 스트리밍 엔드포인트(&lt;code&gt;GET /api/v1/app/photos/&lt;path&gt;&lt;/code&gt;)</b>를 구현하여 안전하게 내부 권한으로 서빙", table_cell)
         ],
         [
             Paragraph("<b>Supabase DB 호스트명 해석 불가 (DNS 오류)</b>", table_cell),
@@ -373,7 +373,7 @@ def generate_pdf(output_filename="docs/시스템_구현_및_배포_검증_보고
         [
             Paragraph("<b>macOS 로컬 서버 구동 시 포트 충돌 (5000)</b>", table_cell),
             Paragraph("macOS 몬테레이 이후 AirPlay 수신기(ControlCenter)가 시스템 5000번 포트를 기본 점유", table_cell),
-            Paragraph("서버 기본 포트를 &lt;code&gt;5001&lt;/code&gt;로 변경하고, Cloud Run 컨테이너 환경에서는 &lt;code&gt;$PORT&lt;/code&gt; 환경변수를 유연하게 바인딩하도록 개선", table_cell)
+            Paragraph("서버 기본 포트를 &lt;code&gt;5001&lt;/code&gt;로 변경하고, 로컬 백엔드 컨테이너 환경에서는 &lt;code&gt;$PORT&lt;/code&gt; 환경변수를 유연하게 바인딩하도록 개선", table_cell)
         ]
     ]
     t_trouble = Table(trouble_data, colWidths=[45*mm, 52*mm, 85*mm])

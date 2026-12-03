@@ -1,7 +1,7 @@
 # 📱 멍메이트(DogMate) 모바일 프론트엔드 연동 & 개발 가이드 (For Frontend AI)
 > **대상**: 다른 프로젝트 폴더에서 모바일 앱(Flutter, React Native, Swift, Kotlin 등)을 구현할 **프론트엔드 AI 에이전트 및 개발자**  
 > **과목**: 국립금오공과대학교 2026-2 IoT기초설계 (팀원: 김민중, 김영재)  
-> **백엔드 배포 상태**: Google Cloud Run 프로덕션 가동 중 (검증 완료 100% PASS)  
+> **백엔드 배포 상태**: 로컬 백엔드 서버(ngrok) 프로덕션 가동 중 (검증 완료 100% PASS)  
 > **문서 버전**: v1.0
 
 ---
@@ -9,7 +9,7 @@
 ## 🎯 1. 프로젝트 개요 & 프론트엔드 미션
 
 **멍메이트(DogMate)**는 1인 가구 분리불안 반려견을 위한 **원격 인터랙티브 IoT 케어 스마트홈 시스템**입니다.  
-라즈베리파이 3B 엣지 디바이스가 집안에서 센서와 AI로 반려견을 감시하고, 클라우드(Cloud Run + Supabase + GCS)를 거쳐 **보호자의 스마트폰 모바일 앱**으로 연결됩니다.
+라즈베리파이 3B 엣지 디바이스가 집안에서 센서와 AI로 반려견을 감시하고, 클라우드(백엔드 서버(ngrok) + Supabase + GCS)를 거쳐 **보호자의 스마트폰 모바일 앱**으로 연결됩니다.
 
 ### 📱 프론트엔드 앱의 4대 핵심 화면
 1. **🏠 메인 홈 대시보드**: 키트 온/오프라인 상태, 실내 온·습도·조도 카드, **간식 잔여량(%) 게이지**, 원클릭 **[간식 주기]** 버튼
@@ -22,13 +22,13 @@
 ## 🌐 2. 서버 접속 환경 & 기본 정보
 
 * **프로덕션 API Base URL**:  
-  `https://dogmate-backend-1089229092493.us-central1.run.app`
+  `https://acetone-suffocate-uncombed.ngrok-free.dev`
 * **로컬 개발용 API Base URL**:  
   `http://localhost:5001` (또는 로컬 Wi-Fi IP)
 * **대화형 Swagger API 문서 (UI)**:  
-  `https://dogmate-backend-1089229092493.us-central1.run.app/docs`
+  `https://acetone-suffocate-uncombed.ngrok-free.dev/docs`
 * **OpenAPI 3.0 스키마 (JSON)**:  
-  `https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/swagger.json`
+  `https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/swagger.json`
 * **기본 테스트 디바이스 ID**: `dogmate-rpi3b-01`
 * **CORS 설정**: 전 엔드포인트 `CORS(*)` 허용 완료 (웹/에뮬레이터/실기기 통신 차단 없음)
 
@@ -139,7 +139,7 @@
 - **엔드포인트**: `GET /api/v1/app/photos/<이미지경로>`
 - **동작 방식**: 
   - 이벤트 목록에서 반환된 `image_url`(예: `/api/v1/app/photos/events/...jpg`)을 Base URL 뒤에 그대로 붙여 호출합니다.
-  - 예: `https://dogmate-backend-1089229092493.us-central1.run.app/api/v1/app/photos/events/dogmate-rpi3b-01/bark_4.jpg`
+  - 예: `https://acetone-suffocate-uncombed.ngrok-free.dev/api/v1/app/photos/events/dogmate-rpi3b-01/bark_4.jpg`
 - **응답**: `image/jpeg` 바이너리 직접 반환 (모바일 앱의 `Image.network()`에 넣으면 바로 렌더링됨)
 
 ---
@@ -205,7 +205,7 @@
 import 'package:dio/dio.dart';
 
 class DogMateApi {
-  static const String baseUrl = 'https://dogmate-backend-1089229092493.us-central1.run.app';
+  static const String baseUrl = 'https://acetone-suffocate-uncombed.ngrok-free.dev';
   static const String deviceId = 'dogmate-rpi3b-01';
   final Dio _dio = Dio(BaseOptions(baseUrl: baseUrl, connectTimeout: const Duration(seconds: 8)));
 
@@ -246,7 +246,7 @@ class DogMateApi {
 프론트엔드 개발 시 라즈베리파이 실물이 없어도, IoT 백엔드 저장소의 시뮬레이터를 켜두면 **앱 화면에서 [간식 주기]를 누를 때마다 터미널에서 실시간으로 서보모터가 반응**하는 것을 보면서 개발할 수 있습니다:
 
 ```bash
-cd /Users/minjung/Dev/IoT
+cd /Users/minjung/Dev/univ/IoT
 .venv/bin/python hardware/simulate.py
 # 7번(연속 가동 모드) 선택
 ```

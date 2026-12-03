@@ -11,7 +11,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from hardware.config import CLOUD_RUN_URL, DEVICE_ID, NIGHT_LIGHT_THRESHOLD_LUX
+from hardware.config import API_BASE_URL, DEVICE_ID, NIGHT_LIGHT_THRESHOLD_LUX
 from hardware.sensors.environment import get_all_environment_telemetry, read_treat_level_percent
 from hardware.sensors.sound import read_sound_level, detect_noise_spike
 from hardware.actuators.servo import dispense_treat
@@ -22,7 +22,7 @@ from hardware.ai.roi_motion_detector import check_doorway_pacing
 
 
 class DogMateTestSuite:
-    def __init__(self, base_url=CLOUD_RUN_URL):
+    def __init__(self, base_url=API_BASE_URL):
         self.base_url = base_url.rstrip('/')
         self.results = []
         self.start_time = datetime.now()
