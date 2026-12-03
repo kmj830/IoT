@@ -164,7 +164,7 @@ IoT/
 │   └── DogMate/                    # Views(Home/Feed/Interaction/Trend), ViewModels, Core(Network/Audio)
 ├── scripts/                        # 전체 시스템 E2E 테스트 & PDF 검증 보고서 생성 스크립트
 ├── docs/                           # 설계서, 외함 도면 명세, API 스펙, 검증 보고서, 최종 발표 PPT
-│   ├── presentation/               # 멍메이트_최종발표_v1.pptx
+│   ├── presentation/               # 멍메이트_최종발표_v2.pptx (최신본), v1.pptx
 │   ├── ENCLOSURE_DESIGN.md         # 타워형 외함 제작 명세서
 │   ├── HARDWARE_INTEGRATION_SPEC.md
 │   ├── BACKEND_SPEC.md
