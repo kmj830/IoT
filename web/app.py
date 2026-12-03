@@ -36,7 +36,7 @@ api = Api(
         "## 국립금오공과대학교 2026-2 IoT기초설계\n"
         "### 반려견 분리불안 완화 및 인터랙티브 원격 케어 IoT 시스템\n\n"
         "- **팀원**: 김민중, 김영재\n"
-        "- **아키텍처**: Google Cloud Run + Supabase PostgreSQL 15 + GCS + Firebase FCM ($0/mo Always Free)\n"
+        "- **아키텍처**: Flask 백엔드 (ngrok 터널링) + Supabase PostgreSQL 15 + GCS + Firebase FCM\n"
         "- **문서 설명**: 라즈베리파이(Edge)와 보호자 모바일 앱 간의 REST API 및 엔드포인트 명세입니다."
     ),
     doc="/docs",
@@ -113,7 +113,7 @@ class HealthCheck(Resource):
 
 @app.route('/health')
 def plain_health():
-    """GCP Cloud Run 및 모니터링용 루트 헬스체크 엔드포인트"""
+    """백엔드 및 모니터링용 루트 헬스체크 엔드포인트"""
     return jsonify({"status": "ok", "service": "dogmate-cloud-api"}), 200
 
 
@@ -221,8 +221,10 @@ class DeviceBarkEvent(Resource):
         if not device_id:
             return {"error": "device_id는 필수 항목입니다."}, 400
 
-        # GCS 파일명 생성 및 업로드
-        filename = f"events/{device_id}/{uuid.uuid4().hex}.jpg"
+        # GCS 파일명 생성 및 업로드 (현관문 ROI 배회/현관 짖음 구분용 prefix 유지)
+        orig_name = (image_file.filename if image_file and image_file.filename else "")
+        prefix = "door_pacing_" if ("door" in orig_name or "pacing" in orig_name) else ""
+        filename = f"events/{device_id}/{prefix}{uuid.uuid4().hex}.jpg"
         try:
             upload_bytes_to_gcs(image_bytes, filename, content_type="image/jpeg")
             signed_url = generate_signed_url(filename, expiration_minutes=60)
@@ -367,11 +369,13 @@ class AppStatus(Resource):
             
             last_bark_info = None
             if bark:
+                blob_url = bark["gcs_image_url"] or ""
                 last_bark_info = {
                     "timestamp": bark["timestamp"].isoformat(),
                     "sound_db": bark["sound_db"],
                     "confidence": bark["confidence"],
-                    "image_url": generate_signed_url(bark["gcs_image_url"])
+                    "image_url": generate_signed_url(blob_url),
+                    "event_type": "doorway" if ("door" in blob_url or "pacing" in blob_url) else "bark",
                 }
             
             # 하드웨어 연동 규격: 최근 90초 이내 하트비트/폴링 수신 여부로 온라인 상태 동적 판별
@@ -453,9 +457,32 @@ class AppVoice(Resource):
         if not device_id or not voice_file:
             return {"error": "device_id와 voice 파일이 모두 필요합니다."}, 400
         
+        voice_bytes = voice_file.read()
+        # 테스트용 로컬 저장 (프로젝트/testsound/YYYY-MM-DD_HH-MM-SS.ext)
+        testsound_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "testsound")
+        os.makedirs(testsound_dir, exist_ok=True)
+        if voice_bytes[:4] == b"RIFF":
+            ext = ".wav"
+        elif b"ftyp" in voice_bytes[:16]:
+            ext = ".m4a"
+        elif voice_bytes[:3] == b"ID3" or voice_bytes[:2] in (b"\xff\xfb", b"\xff\xf3"):
+            ext = ".mp3"
+        else:
+            _, orig_ext = os.path.splitext(voice_file.filename or "")
+            ext = orig_ext if orig_ext else ".wav"
+        ts_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        saved_path = os.path.join(testsound_dir, f"{ts_name}{ext}")
+        suffix = 1
+        while os.path.exists(saved_path):
+            saved_path = os.path.join(testsound_dir, f"{ts_name}_{suffix}{ext}")
+            suffix += 1
+        with open(saved_path, "wb") as tf:
+            tf.write(voice_bytes)
+        print(f"🎙️ [AppVoice] 테스트 음성 저장 완료: {saved_path} ({len(voice_bytes)} bytes)", flush=True)
+
         filename = f"voices/{device_id}/{uuid.uuid4().hex}.wav"
         try:
-            upload_bytes_to_gcs(voice_file.read(), filename, content_type="audio/wav")
+            upload_bytes_to_gcs(voice_bytes, filename, content_type="audio/wav")
             voice_url = generate_signed_url(filename, expiration_minutes=30)
             
             with get_db() as cur:
@@ -470,7 +497,8 @@ class AppVoice(Resource):
                 "success": True,
                 "message": "음성 파일이 안전하게 업로드되었으며 재생 명령이 대기열에 등록되었습니다.",
                 "command_id": cmd_row["id"],
-                "voice_url": voice_url
+                "voice_url": voice_url,
+                "saved_test_file": saved_path
             }, 200
         except Exception as e:
             return {"error": str(e)}, 500
@@ -499,12 +527,14 @@ class AppBarkEvents(Resource):
             
             events = []
             for r in rows:
+                blob_url = r["gcs_image_url"] or ""
                 events.append({
                     "id": r["id"],
                     "timestamp": r["timestamp"].isoformat(),
                     "sound_db": r["sound_db"],
                     "confidence": r["confidence"],
-                    "image_url": generate_signed_url(r["gcs_image_url"]),
+                    "image_url": generate_signed_url(blob_url),
+                    "event_type": "doorway" if ("door" in blob_url or "pacing" in blob_url) else "bark",
                     "is_resolved": r["is_resolved"]
                 })
             return events, 200

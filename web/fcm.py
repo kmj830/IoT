@@ -41,15 +41,18 @@ def send_bark_alert(device_id: str, sound_db: int, confidence: float, image_url:
     try:
         topic = f"dogmate_{device_id.replace('-', '_')}"
         conf_percent = int(confidence * 100) if confidence <= 1.0 else int(confidence)
-        
+        is_doorway = bool(image_url and ("door" in image_url or "pacing" in image_url))
+        title = "🚪 [멍메이트 경보] 현관문 앞 짖음/서성임 감지!" if is_doorway else "🚨 [멍메이트 경보] 반려견 이상 짖음 감지!"
+        alert_type = "DOORWAY_ALERT" if is_doorway else "BARK_ALERT"
+
         message = messaging.Message(
             notification=messaging.Notification(
-                title="🚨 [멍메이트 경보] 반려견 이상 짖음 감지!",
+                title=title,
                 body=f"소음 {sound_db}dB (AI 신뢰도 {conf_percent}%). 현장 사진을 확인하세요.",
                 image=image_url if image_url else None
             ),
             data={
-                "type": "BARK_ALERT",
+                "type": alert_type,
                 "device_id": str(device_id),
                 "sound_db": str(sound_db),
                 "confidence": str(confidence),
