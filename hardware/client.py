@@ -18,6 +18,7 @@ from hardware.config import (
     TELEMETRY_INTERVAL_SEC,
     COMMAND_POLL_INTERVAL_SEC,
     SOUND_ALERT_THRESHOLD,
+    BARK_COOLDOWN_SEC,
     CLOUD_RUN_URL,
     NIGHT_LIGHT_THRESHOLD_LUX,
     DOORWAY_STAY_THRESHOLD_SEC
@@ -28,8 +29,8 @@ from hardware.actuators.servo import dispense_treat
 from hardware.actuators.speaker import play_audio_file
 from hardware.actuators.alerts import trigger_alert_beep, set_status_led, update_night_soothing_led, get_night_led_status
 from hardware.camera import capture_snapshot
-from hardware.ai.yamnet_detector import analyze_audio_for_bark
-from hardware.ai.roi_motion_detector import check_doorway_pacing
+from hardware.ai.yamnet_detector import analyze_audio_for_bark, record_audio_16k
+from hardware.ai.roi_motion_detector import check_doorway_pacing, detect_dog_in_doorway
 
 
 class DogMateEdgeClient:
@@ -43,7 +44,9 @@ class DogMateEdgeClient:
         self.device_id = device_id
         self.running = False
         self.last_bark_report_time = 0
-        self.bark_cooldown_sec = 10  # 연속 짖음 시 푸시 도배 방지 쿨다운 (10초)
+        self.bark_cooldown_sec = BARK_COOLDOWN_SEC  # 연속 짖음 시 푸시 도배 방지 쿨다운
+        self.session = requests.Session()
+        self.session.headers.update({"ngrok-skip-browser-warning": "true"})
 
     def print_banner(self):
         print("=" * 65)
@@ -59,6 +62,10 @@ class DogMateEdgeClient:
     def send_telemetry(self):
         """환경 센서 수집 및 클라우드 적재"""
         data = get_all_environment_telemetry()
+        if data["temperature"] is None or data["humidity"] is None:
+            print("⚠️ [Telemetry Warning] DHT11 초기 실측 대기 중 (이번 주기 전송 건너뜀)")
+            return False
+
         payload = {
             "device_id": self.device_id,
             "temperature": data["temperature"],
@@ -72,7 +79,7 @@ class DogMateEdgeClient:
 
         url = f"{self.api_url}/api/v1/devices/telemetry"
         try:
-            res = requests.post(url, json=payload, timeout=12)
+            res = self.session.post(url, json=payload, timeout=12)
             if res.status_code in [200, 201]:
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] 📊 [Telemetry] 🌡️ {data['temperature']}℃ | 💧 {data['humidity']}% | ☀️ {data['light_level']}Lux | 🍖 {data['treat_percent']}%{night_str} 전송 완료")
                 return True
@@ -108,17 +115,17 @@ class DogMateEdgeClient:
         }
         try:
             print("☁️ [Cloud] 현관문 배회 이상행동 이벤트 및 캡처 사진 업로드 중...")
-            res = requests.post(url, data=data, files=files, timeout=12)
+            res = self.session.post(url, data=data, files=files, timeout=12)
             if res.status_code in [200, 201]:
                 resp_json = res.json()
                 print(f"✅ [Cloud] 현관문 배회 이벤트 리포트 완료! (Event ID: {resp_json.get('event_id')})")
-                print(f"🔗 [Cloud GCS Photo]: {resp_json.get('view_url')}")
+                print(f"🔗 [Cloud Photo]: {resp_json.get('view_url')}")
             else:
                 print(f"❌ [Cloud Error] 업로드 응답 실패: {res.status_code} - {res.text}")
         except Exception as e:
             print(f"❌ [Cloud Error] 배회 이벤트 전송 실패: {e}")
         finally:
-            set_status_led(False)
+            set_status_led(get_night_led_status())
 
     def report_bark_event(self, sound_db=78, confidence=0.89):
         """이상 짖음 감지 시 현장 사진 캡처 후 클라우드로 긴급 업로드"""
@@ -131,14 +138,38 @@ class DogMateEdgeClient:
         set_status_led(True)
         trigger_alert_beep(0.3)
 
-        # 1. 카메라 캡처
-        print("📷 [Camera] 현장 상황 사진 캡처 중...")
+        # 1. 카메라 캡처 및 짖음 시점 현관문 ROI 객체 탐지 (On-Demand)
+        print("📷 [Camera] 현장 상황 사진 캡처 중...", flush=True)
         image_bytes = capture_snapshot()
+
+        vision = detect_dog_in_doorway(image_bytes)
+        upload_bytes = vision["annotated_bytes"]
+        if vision["in_doorway_roi"]:
+            upload_filename = "door_pacing_bark.jpg"
+            print(
+                f"🐶 [Vision AI] 현관문 구역(ROI) 내 강아지 포착! "
+                f"(신뢰도: {int(vision['dog_confidence']*100)}%, {vision['inference_ms']}ms) ➔ 현관문 짖음으로 분류",
+                flush=True,
+            )
+        elif vision["dog_detected"]:
+            upload_filename = "capture.jpg"
+            print(
+                f"🐶 [Vision AI] 강아지 포착(현관 구역 밖) "
+                f"(신뢰도: {int(vision['dog_confidence']*100)}%, {vision['inference_ms']}ms) ➔ 일반 짖음으로 분류",
+                flush=True,
+            )
+        else:
+            upload_filename = "capture.jpg"
+            top_info = vision["top_label"] or "없음"
+            print(
+                f"🔎 [Vision AI] 강아지 미탐지 (최고 탐지: {top_info}, {vision['inference_ms']}ms) ➔ 일반 짖음으로 분류",
+                flush=True,
+            )
 
         # 2. 클라우드 멀티파트 업로드
         url = f"{self.api_url}/api/v1/devices/events/bark"
         files = {
-            'image': ('capture.jpg', image_bytes, 'image/jpeg')
+            'image': (upload_filename, upload_bytes, 'image/jpeg')
         }
         data = {
             'device_id': self.device_id,
@@ -147,18 +178,18 @@ class DogMateEdgeClient:
         }
 
         try:
-            print("☁️ [Cloud] GCS 및 Supabase로 이벤트 및 사진 업로드 중...")
-            res = requests.post(url, data=data, files=files, timeout=12)
+            print("☁️ [Cloud] 서버 및 Supabase로 이벤트 및 사진 업로드 중...")
+            res = self.session.post(url, data=data, files=files, timeout=12)
             if res.status_code in [200, 201]:
                 resp_json = res.json()
                 print(f"✅ [Cloud] 짖음 이벤트 리포트 완료! (Event ID: {resp_json.get('event_id')})")
-                print(f"🔗 [Cloud GCS Photo]: {resp_json.get('view_url')}")
+                print(f"🔗 [Cloud Photo]: {resp_json.get('view_url')}")
             else:
                 print(f"❌ [Cloud Error] 업로드 응답 실패: {res.status_code} - {res.text}")
         except Exception as e:
             print(f"❌ [Cloud Error] 짖음 이벤트 전송 실패: {e}")
         finally:
-            set_status_led(False)
+            set_status_led(get_night_led_status())
 
     # ==========================================
     # 3. 원격 명령 폴링 및 실행
@@ -167,7 +198,7 @@ class DogMateEdgeClient:
         """클라우드에 대기 중인 원격 제어 명령(간식 급여, 음성 재생) 조회 및 실행"""
         url = f"{self.api_url}/api/v1/devices/commands/pending?device_id={self.device_id}"
         try:
-            res = requests.get(url, timeout=5)
+            res = self.session.get(url, timeout=5)
             if res.status_code == 200:
                 commands = res.json()
                 for cmd in commands:
@@ -207,7 +238,7 @@ class DogMateEdgeClient:
         """명령 실행 결과 클라우드 보고"""
         url = f"{self.api_url}/api/v1/devices/commands/ack"
         try:
-            requests.post(url, json={
+            self.session.post(url, json={
                 "command_id": cmd_id,
                 "device_id": self.device_id,
                 "status": status
@@ -230,14 +261,23 @@ class DogMateEdgeClient:
             time.sleep(COMMAND_POLL_INTERVAL_SEC)
 
     def _sound_monitoring_loop(self):
-        """사운드 센서 임계값 감시 및 YAMNet AI 추론 루프"""
+        """사운드 센서 임계값 감시 및 YAMNet AI 실측 추론 루프"""
         while self.running:
             is_loud, sound_db = detect_noise_spike(threshold_db=SOUND_ALERT_THRESHOLD)
             if is_loud:
-                # 소음 급증 시 YAMNet AI 분석
-                is_bark, confidence = analyze_audio_for_bark()
+                print(
+                    f"\n[{datetime.now().strftime('%H:%M:%S')}] 🔊 [1단계 소음 감지] {sound_db}dB >= {SOUND_ALERT_THRESHOLD}dB ➔ USB 마이크 0.975초 녹음 및 YAMNet 2차 판정 시작...",
+                    flush=True,
+                )
+                audio_buffer = record_audio_16k(duration_sec=1)
+                is_bark, confidence = analyze_audio_for_bark(audio_buffer)
                 if is_bark:
                     self.report_bark_event(sound_db=sound_db, confidence=confidence)
+                else:
+                    print(
+                        f"[{datetime.now().strftime('%H:%M:%S')}] ℹ️ [YAMNet 필터링] 반려견 짖음이 아닌 일반 소음으로 판정되어 알림 생략 (신뢰도: {confidence:.3f})",
+                        flush=True,
+                    )
             time.sleep(0.5)
 
     def start(self):
@@ -270,9 +310,9 @@ class DogMateEdgeClient:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="멍메이트(DogMate) 라즈베리파이 엣지 클라이언트")
-    parser.add_argument("--url", type=str, default=API_BASE_URL, help="클라우드 백엔드 API URL")
-    parser.add_argument("--cloud", action="store_true", help="배포된 Google Cloud Run 주소 강제 적용")
-    parser.add_argument("--local", action="store_true", help="로컬 서버(http://localhost:5001) 적용")
+    parser.add_argument("--url", type=str, default=API_BASE_URL, help="백엔드 API URL")
+    parser.add_argument("--cloud", action="store_true", help="ngrok 터널링 주소 강제 적용")
+    parser.add_argument("--local", action="store_true", help="로컬 서버(http://localhost:5001) 직접 적용")
     parser.add_argument("--test-telemetry", action="store_true", help="센서 텔레메트리 수집 및 전송 즉시 테스트")
     parser.add_argument("--test-bark", action="store_true", help="이상 짖음 감지 및 사진 업로드 즉시 테스트")
     parser.add_argument("--test-feed", action="store_true", help="간식 서보모터 투출 즉시 테스트")

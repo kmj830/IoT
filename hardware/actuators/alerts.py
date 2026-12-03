@@ -7,24 +7,27 @@ except (ImportError, RuntimeError):
     grovepi = None
     GROVE_AVAILABLE = False
 
-from hardware.config import PIN_BUZZER, PIN_LED
+from hardware.config import PIN_LED
+from hardware.sensors.grove_lock import GROVE_LOCK
+from hardware.actuators.speaker import play_alert_tone
+
+_initialized_pins = set()
 
 
-def trigger_alert_beep(duration_sec=0.5):
+def _ensure_output_pin(pin):
+    if pin not in _initialized_pins:
+        grovepi.pinMode(pin, "OUTPUT")
+        _initialized_pins.add(pin)
+
+
+def trigger_alert_beep(duration_sec=0.3, count=1):
     """
-    부저(D6)를 짧게 울려 경보음 또는 알림음을 출력합니다.
+    부저 대신 3.5mm 스피커를 통해 경보/알림음을 count회 출력합니다.
     """
-    if GROVE_AVAILABLE:
-        try:
-            grovepi.pinMode(PIN_BUZZER, "OUTPUT")
-            grovepi.digitalWrite(PIN_BUZZER, 1)
-            time.sleep(duration_sec)
-            grovepi.digitalWrite(PIN_BUZZER, 0)
-            return True
-        except Exception as e:
-            print(f"[Actuator Error] 부저 제어 실패: {e}")
+    if play_alert_tone(duration_sec=duration_sec, count=count):
+        return True
 
-    print(f"🔔 [Buzzer SIM] 삐-익! (경보음 {duration_sec}초)")
+    print(f"🔔 [Speaker SIM] 삐-익! (알림음 {duration_sec}초 x {count}회)")
     return True
 
 
@@ -34,11 +37,13 @@ def set_status_led(state: bool):
     """
     if GROVE_AVAILABLE:
         try:
-            grovepi.pinMode(PIN_LED, "OUTPUT")
-            grovepi.digitalWrite(PIN_LED, 1 if state else 0)
+            with GROVE_LOCK:
+                _ensure_output_pin(PIN_LED)
+                grovepi.digitalWrite(PIN_LED, 1 if state else 0)
             return True
         except Exception as e:
             print(f"[Actuator Error] LED 제어 실패: {e}")
+            return False
 
     # print(f"💡 [LED SIM] 상태: {'ON' if state else 'OFF'}")
     return True

@@ -1,3 +1,4 @@
+import math
 import random
 import time
 
@@ -15,32 +16,59 @@ from hardware.config import (
     TREAT_CONTAINER_EMPTY_CM,
     TREAT_CONTAINER_FULL_CM
 )
+from hardware.sensors.grove_lock import GROVE_LOCK
 
-# 시뮬레이션용 상태값 저장 변수
+# 가상 시뮬레이션용 상태값 (GrovePi 미연결 개발 환경 전용)
 _sim_temp = 24.0
 _sim_hum = 50.0
 _sim_light = 350
 _sim_treat = 85
+
+# 실제 하드웨어 최근 유효 측정치 캐시 (DHT11 쿨다운/I2C 일시 오류 시 가짜 값 혼입 방지)
+_last_valid_temp = None
+_last_valid_hum = None
+_last_dht_read_time = 0.0
+_last_valid_light = None
 _last_valid_treat_pct = 0
 
 
 def read_temperature_humidity():
     """
     온습도 센서(DHT11 / D3)에서 온도(℃)와 습도(%)를 읽어옵니다.
-    GrovePi 미연결 시 가상 시뮬레이션 데이터를 반환합니다.
+    DHT11 하드웨어 최소 측정 주기(2초)를 준수하며, 일시적 NaN 반환 시
+    시뮬레이션 가짜 값을 섞지 않고 직전 실측값을 유지합니다.
     """
-    global _sim_temp, _sim_hum
+    global _sim_temp, _sim_hum, _last_valid_temp, _last_valid_hum, _last_dht_read_time
     if GROVE_AVAILABLE:
-        try:
-            import math
-            # 0: DHT11 (파란색 센서), 1: DHT22 (흰색 센서)
-            [temp, hum] = grovepi.dht(PIN_DHT_SENSOR, 0)
-            if not (temp == -1 or hum == -1 or math.isnan(temp) or math.isnan(hum) or temp <= 0 or hum <= 0):
-                return round(float(temp), 1), round(float(hum), 1)
-        except Exception as e:
-            print(f"[Sensor Error] DHT 온습도 읽기 실패: {e}")
-    
-    # 센서 미연결 또는 초기화 중 시뮬레이션 값 반환
+        now = time.time()
+        # DHT11은 2초 미만 간격 연속 호출 시 NaN이 빈번하므로 쿨다운 내에서는 직전 실측값 반환
+        if _last_valid_temp is not None and (now - _last_dht_read_time) < 2.0:
+            return _last_valid_temp, _last_valid_hum
+
+        for attempt in range(3):
+            try:
+                with GROVE_LOCK:
+                    # 0: DHT11 (파란색 센서), 1: DHT22 (흰색 센서)
+                    [temp, hum] = grovepi.dht(PIN_DHT_SENSOR, 0)
+                if (
+                    temp is not None and hum is not None
+                    and temp != -1 and hum != -1
+                    and not math.isnan(temp) and not math.isnan(hum)
+                    and 0 < temp < 80 and 0 < hum <= 100
+                ):
+                    _last_valid_temp = round(float(temp), 1)
+                    _last_valid_hum = round(float(hum), 1)
+                    _last_dht_read_time = time.time()
+                    return _last_valid_temp, _last_valid_hum
+            except Exception as e:
+                print(f"[Sensor Error] DHT 온습도 읽기 실패 (시도 {attempt+1}/3): {e}")
+            time.sleep(0.3)
+
+        if _last_valid_temp is not None:
+            return _last_valid_temp, _last_valid_hum
+        return None, None
+
+    # 센서 미연결 환경(Mac 등) 전용 시뮬레이션 값 반환
     _sim_temp += random.uniform(-0.3, 0.3)
     _sim_temp = max(18.0, min(32.0, _sim_temp))
     _sim_hum += random.uniform(-0.5, 0.5)
@@ -50,18 +78,29 @@ def read_temperature_humidity():
 
 def read_light_level():
     """
-    조도 센서(A1)에서 아날로그 밝기 값(Lux)을 읽어옵니다.
+    조도 센서(A1)에서 아날로그 밝기 값(Lux)을 3회 중앙값 필터로 읽어옵니다.
     """
-    global _sim_light
+    global _sim_light, _last_valid_light
     if GROVE_AVAILABLE:
-        try:
-            val = grovepi.analogRead(PIN_LIGHT_SENSOR)
-            if val is not None and 0 <= val <= 2000:
-                return int(val)
-        except Exception as e:
-            print(f"[Sensor Error] 조도 센서 읽기 실패: {e}")
-            
-    # 가상 시뮬레이션 모드
+        samples = []
+        for _ in range(3):
+            try:
+                with GROVE_LOCK:
+                    val = grovepi.analogRead(PIN_LIGHT_SENSOR)
+                if val is not None and 0 <= val <= 1023:
+                    samples.append(int(val))
+            except Exception as e:
+                print(f"[Sensor Error] 조도 센서 읽기 실패: {e}")
+            time.sleep(0.02)
+
+        if samples:
+            median_val = sorted(samples)[len(samples) // 2]
+            _last_valid_light = median_val
+            return median_val
+
+        return _last_valid_light if _last_valid_light is not None else 0
+
+    # 가상 시뮬레이션 모드 (Mac 등)
     _sim_light += random.randint(-10, 10)
     _sim_light = max(100, min(800, _sim_light))
     return _sim_light
@@ -78,12 +117,13 @@ def read_treat_level_percent():
         try:
             valid_reads = []
             for _ in range(3):
-                d = grovepi.ultrasonicRead(PIN_ULTRASONIC_SENSOR)
-                # 0cm(타임아웃 에러) 또는 300cm 초과 비정상값 제외 (2cm 초과 ~ 300cm 미만만 유효)
-                if d is not None and 2 < d < 300:
+                with GROVE_LOCK:
+                    d = grovepi.ultrasonicRead(PIN_ULTRASONIC_SENSOR)
+                # 0cm(타임아웃 에러) 또는 300cm 초과 비정상값 제외 (1cm 이상 ~ 300cm 미만 유효)
+                if d is not None and 1 <= d < 300:
                     valid_reads.append(float(d))
-                time.sleep(0.04)
-            
+                time.sleep(0.05)
+
             if valid_reads:
                 dist_cm = sorted(valid_reads)[len(valid_reads) // 2]
                 # 거리가 멀어지면 0% (비었음), 가까워지면 100% (가득 참)
@@ -91,12 +131,12 @@ def read_treat_level_percent():
                 pct = (TREAT_CONTAINER_EMPTY_CM - clamped_dist) / (TREAT_CONTAINER_EMPTY_CM - TREAT_CONTAINER_FULL_CM) * 100.0
                 _last_valid_treat_pct = max(0, min(100, int(round(pct))))
                 return _last_valid_treat_pct
-            else:
-                return _last_valid_treat_pct
+            return _last_valid_treat_pct
         except Exception as e:
             print(f"[Sensor Error] 초음파 센서 읽기 실패: {e}")
+            return _last_valid_treat_pct
 
-    # 가상 시뮬레이션 모드
+    # 가상 시뮬레이션 모드 (Mac 등)
     return _sim_treat
 
 
@@ -120,3 +160,4 @@ def get_all_environment_telemetry():
         "light_level": light,
         "treat_percent": treat
     }
+

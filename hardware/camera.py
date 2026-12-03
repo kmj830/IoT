@@ -1,4 +1,8 @@
 import io
+import os
+import shutil
+import subprocess
+import tempfile
 import time
 from datetime import datetime
 
@@ -26,7 +30,7 @@ except ImportError:
 def capture_snapshot(event_type="bark", detail="") -> bytes:
     """
     카메라로 현장 사진을 캡처하여 JPEG 바이트 스트림으로 반환합니다.
-    (1순위: PiCamera2 CSI, 2순위: OpenCV USB 웹캠, 3순위: 고품질 시뮬레이션 이미지 생성)
+    (1순위: PiCamera2 CSI, 2순위: OpenCV USB 웹캠, 3순위: fswebcam/ffmpeg V4L2 실물 캡처, 4순위: 시뮬레이션 이미지)
     """
     # 1. Raspberry Pi CSI Camera (Picamera2)
     if PICAM2_AVAILABLE:
@@ -42,7 +46,7 @@ def capture_snapshot(event_type="bark", detail="") -> bytes:
             picam.close()
             return stream.getvalue()
         except Exception as e:
-            print(f"[Camera Warning] PiCamera2 캡처 실패, 폴백 시도: {e}")
+            print(f"[Camera Warning] PiCamera2 캡처 실패, USB 웹캠 폴백 시도: {e}")
 
     # 2. USB WebCam via OpenCV
     if OPENCV_AVAILABLE:
@@ -57,7 +61,49 @@ def capture_snapshot(event_type="bark", detail="") -> bytes:
         except Exception as e:
             print(f"[Camera Warning] OpenCV 웹캠 캡처 실패: {e}")
 
-    # 3. 가상 시뮬레이션 카메라 (맥북 / 개발 환경)
+    # 3. USB WebCam via fswebcam / ffmpeg (V4L2 직접 캡처)
+    video_dev = "/dev/video0"
+    if os.path.exists(video_dev):
+        tmp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as tf:
+                tmp_path = tf.name
+
+            if shutil.which("fswebcam"):
+                res = subprocess.run(
+                    ["fswebcam", "-d", video_dev, "-r", "640x480", "--no-banner", "-S", "2", tmp_path],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE,
+                    timeout=8,
+                )
+                if res.returncode == 0 and os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 1024:
+                    with open(tmp_path, "rb") as f:
+                        data = f.read()
+                    print(f"📷 [Camera] USB 웹캠 실물 촬영 성공 (fswebcam, {len(data)} bytes)")
+                    return data
+
+            if shutil.which("ffmpeg"):
+                res = subprocess.run(
+                    ["ffmpeg", "-y", "-f", "video4linux2", "-i", video_dev, "-vframes", "1", "-q:v", "3", tmp_path],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE,
+                    timeout=8,
+                )
+                if res.returncode == 0 and os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 1024:
+                    with open(tmp_path, "rb") as f:
+                        data = f.read()
+                    print(f"📷 [Camera] USB 웹캠 실물 촬영 성공 (ffmpeg, {len(data)} bytes)")
+                    return data
+        except Exception as e:
+            print(f"[Camera Warning] V4L2 USB 웹캠 캡처 실패: {e}")
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                try:
+                    os.remove(tmp_path)
+                except OSError:
+                    pass
+
+    # 4. 가상 시뮬레이션 카메라 (카메라 미연결 개발 환경)
     return generate_simulated_pet_image(event_type=event_type, detail=detail)
 
 

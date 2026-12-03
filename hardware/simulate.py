@@ -8,7 +8,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from hardware.config import CLOUD_RUN_URL, DEVICE_ID
+from hardware.config import API_BASE_URL, DEVICE_ID
 from hardware.client import DogMateEdgeClient
 from hardware.actuators.servo import dispense_treat
 
@@ -16,11 +16,11 @@ from hardware.actuators.servo import dispense_treat
 def run_interactive_simulator():
     print("=" * 65)
     print("🐶 멍메이트(DogMate) 엣지 하드웨어 통합 시뮬레이터 콘솔")
-    print(f"📡 연결 대상: Google Cloud Run ({CLOUD_RUN_URL})")
+    print(f"📡 연결 대상: ngrok 백엔드 ({API_BASE_URL})")
     print(f"🏷️ 디바이스 ID: {DEVICE_ID}")
     print("=" * 65)
 
-    client = DogMateEdgeClient(api_url=CLOUD_RUN_URL)
+    client = DogMateEdgeClient(api_url=API_BASE_URL)
 
     while True:
         print("\n[테스트 메뉴를 선택하세요]")
