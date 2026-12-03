@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BDBD2658F0E69C82AD63C99 /* PhotoDetailModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BACE9B632DACB64B9992FC3 /* PhotoDetailModalView.swift */; };
+		1150996F3099978054B17FB5 /* DogMateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4665DC43F2D5761F9B8FE9EC /* DogMateViewModel.swift */; };
+		3AAF6392E64CE283A6256E5F /* DeviceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8213695B4A8363EA6762FECA /* DeviceModels.swift */; };
+		3E2D9A6AC149DCCC195A073A /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B2E2EFD44005FFAC31CBDD /* APIClient.swift */; };
+		3EAC76E1D064C35FD1F34992 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 779EA359401AAEE3859107D1 /* HapticManager.swift */; };
+		674075790444CEC2C6E21500 /* View+DesignModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E574892551671C1692D195 /* View+DesignModifier.swift */; };
+		6C067608E4CE8DE59A9E7C3E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F22FFDB36F3B0314E41BAE8 /* ContentView.swift */; };
+		73EE498AFC2C2AF3083AA00A /* SensorCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2372157F2DD48F2715217A60 /* SensorCardView.swift */; };
+		76377517563802D4C53411AA /* AudioWaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284A73F5B4A327A28461D7E4 /* AudioWaveformView.swift */; };
+		8A25D6A0337EB04B4DE154B3 /* SensorDetailSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F97A85128D75A1308DAF4F /* SensorDetailSheetView.swift */; };
+		96ED80377DBD39117E6A15F0 /* Typography+DesignToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6078BD421CD6DED257B04633 /* Typography+DesignToken.swift */; };
+		B06C5D7224E34E6A69B751FB /* TelemetryChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 708EED7CA604F729232A3D14 /* TelemetryChartView.swift */; };
+		BB94CF0AE9148DE0D1CD526F /* SeparationAnxietyFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB98621869B70FD7AACAE2D7 /* SeparationAnxietyFeedView.swift */; };
+		C0EF48FB22F4ED8E4CE36955 /* EventRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF9D2D8036D8C9A0D588DED9 /* EventRowView.swift */; };
+		C45E08DE237C53A52C73E712 /* DogMateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99BC762CB9D979F0D4B715F0 /* DogMateApp.swift */; };
+		C66071706C5076C6486E9BAC /* AnimatedTreatJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF71791E06D47F7DF6747B2 /* AnimatedTreatJarView.swift */; };
+		D4F1EA3E24A6AAE368B7EB9C /* TreatGaugeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57332AB010D8943FD87C56B2 /* TreatGaugeCardView.swift */; };
+		DAD69DE867CD88D3AC8018A9 /* AudioRecorderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC571AA5786428F2BB5AA828 /* AudioRecorderManager.swift */; };
+		E10C93754D090E5E0A6C6525 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF699D8477A41EB145F4DD77 /* HomeDashboardView.swift */; };
+		EF4EA011EDE04D1A3270CDDD /* EnvironmentTrendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B33234B69CD402480D42731 /* EnvironmentTrendView.swift */; };
+		EF990B6FD7D347F9E523D019 /* Color+DesignToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEB410D66F371CDC35F9994 /* Color+DesignToken.swift */; };
+		F5CE984B3ABEFD40034479F7 /* PushToTalkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40ABE7B3A0548E55B8A7FC19 /* PushToTalkView.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1B33234B69CD402480D42731 /* EnvironmentTrendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentTrendView.swift; sourceTree = "<group>"; };
+		2372157F2DD48F2715217A60 /* SensorCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorCardView.swift; sourceTree = "<group>"; };
+		284A73F5B4A327A28461D7E4 /* AudioWaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioWaveformView.swift; sourceTree = "<group>"; };
+		34F97A85128D75A1308DAF4F /* SensorDetailSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorDetailSheetView.swift; sourceTree = "<group>"; };
+		3DF71791E06D47F7DF6747B2 /* AnimatedTreatJarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedTreatJarView.swift; sourceTree = "<group>"; };
+		3F22FFDB36F3B0314E41BAE8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		40ABE7B3A0548E55B8A7FC19 /* PushToTalkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushToTalkView.swift; sourceTree = "<group>"; };
+		4665DC43F2D5761F9B8FE9EC /* DogMateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogMateViewModel.swift; sourceTree = "<group>"; };
+		57332AB010D8943FD87C56B2 /* TreatGaugeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreatGaugeCardView.swift; sourceTree = "<group>"; };
+		5ED8CC8AF64DF8B511DCEA2A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6078BD421CD6DED257B04633 /* Typography+DesignToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Typography+DesignToken.swift"; sourceTree = "<group>"; };
+		708EED7CA604F729232A3D14 /* TelemetryChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryChartView.swift; sourceTree = "<group>"; };
+		779EA359401AAEE3859107D1 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
+		8213695B4A8363EA6762FECA /* DeviceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceModels.swift; sourceTree = "<group>"; };
+		99BC762CB9D979F0D4B715F0 /* DogMateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogMateApp.swift; sourceTree = "<group>"; };
+		9BACE9B632DACB64B9992FC3 /* PhotoDetailModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDetailModalView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F60718293A4B5C6D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B782F185782BE3630FFAB421 /* DogMate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DogMate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB98621869B70FD7AACAE2D7 /* SeparationAnxietyFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeparationAnxietyFeedView.swift; sourceTree = "<group>"; };
+		CC571AA5786428F2BB5AA828 /* AudioRecorderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderManager.swift; sourceTree = "<group>"; };
+		CDEB410D66F371CDC35F9994 /* Color+DesignToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+DesignToken.swift"; sourceTree = "<group>"; };
+		CF9D2D8036D8C9A0D588DED9 /* EventRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventRowView.swift; sourceTree = "<group>"; };
+		D0B2E2EFD44005FFAC31CBDD /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		E7E574892551671C1692D195 /* View+DesignModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+DesignModifier.swift"; sourceTree = "<group>"; };
+		FF699D8477A41EB145F4DD77 /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0ED44BA65088BA10AB33BEEA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B2C3D4E5F60718293A4B5C6D /* Assets.xcassets */,
+				5ED8CC8AF64DF8B511DCEA2A /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1A067D19F1780A7B9E9BE023 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3F22FFDB36F3B0314E41BAE8 /* ContentView.swift */,
+				99BC762CB9D979F0D4B715F0 /* DogMateApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		31C3C549F21A169CE9FD8898 /* Haptic */ = {
+			isa = PBXGroup;
+			children = (
+				779EA359401AAEE3859107D1 /* HapticManager.swift */,
+			);
+			path = Haptic;
+			sourceTree = "<group>";
+		};
+		48E53B20E22B68E6C2F95622 /* DogMate */ = {
+			isa = PBXGroup;
+			children = (
+				1A067D19F1780A7B9E9BE023 /* App */,
+				918612024FA84E5ABA179E7C /* Core */,
+				9DFB797C68C80A26C3EFB11E /* Models */,
+				0ED44BA65088BA10AB33BEEA /* Resources */,
+				BD3F72AA9186076630832325 /* ViewModels */,
+				EE370D14DCDA6156B5FD5A3A /* Views */,
+			);
+			path = DogMate;
+			sourceTree = "<group>";
+		};
+		4C9F9531659D607B23C6B817 /* Trend */ = {
+			isa = PBXGroup;
+			children = (
+				1B33234B69CD402480D42731 /* EnvironmentTrendView.swift */,
+				708EED7CA604F729232A3D14 /* TelemetryChartView.swift */,
+			);
+			path = Trend;
+			sourceTree = "<group>";
+		};
+		61CC10E9B1C5BF9651E045C8 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				CC571AA5786428F2BB5AA828 /* AudioRecorderManager.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		68383F6C16F9498BCF2C1FEB /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				3DF71791E06D47F7DF6747B2 /* AnimatedTreatJarView.swift */,
+				FF699D8477A41EB145F4DD77 /* HomeDashboardView.swift */,
+				2372157F2DD48F2715217A60 /* SensorCardView.swift */,
+				34F97A85128D75A1308DAF4F /* SensorDetailSheetView.swift */,
+				57332AB010D8943FD87C56B2 /* TreatGaugeCardView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		9181553A53960180EAEB8012 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				D0B2E2EFD44005FFAC31CBDD /* APIClient.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		918612024FA84E5ABA179E7C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				61CC10E9B1C5BF9651E045C8 /* Audio */,
+				E8A5AF93B642315A1AC01F9C /* DesignSystem */,
+				31C3C549F21A169CE9FD8898 /* Haptic */,
+				9181553A53960180EAEB8012 /* Network */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		9DFB797C68C80A26C3EFB11E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8213695B4A8363EA6762FECA /* DeviceModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BD3F72AA9186076630832325 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				4665DC43F2D5761F9B8FE9EC /* DogMateViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		CB09C0A8DE6D75A84F5F9018 = {
+			isa = PBXGroup;
+			children = (
+				48E53B20E22B68E6C2F95622 /* DogMate */,
+				E29EEA7429DBACD815869756 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E29EEA7429DBACD815869756 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B782F185782BE3630FFAB421 /* DogMate.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E8A5AF93B642315A1AC01F9C /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				CDEB410D66F371CDC35F9994 /* Color+DesignToken.swift */,
+				6078BD421CD6DED257B04633 /* Typography+DesignToken.swift */,
+				E7E574892551671C1692D195 /* View+DesignModifier.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		ED55BD4C07D43F47AD68ED65 /* Interaction */ = {
+			isa = PBXGroup;
+			children = (
+				284A73F5B4A327A28461D7E4 /* AudioWaveformView.swift */,
+				40ABE7B3A0548E55B8A7FC19 /* PushToTalkView.swift */,
+			);
+			path = Interaction;
+			sourceTree = "<group>";
+		};
+		EE370D14DCDA6156B5FD5A3A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F1ECAA2A8DF8AFCE616B9A97 /* Feed */,
+				68383F6C16F9498BCF2C1FEB /* Home */,
+				ED55BD4C07D43F47AD68ED65 /* Interaction */,
+				4C9F9531659D607B23C6B817 /* Trend */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F1ECAA2A8DF8AFCE616B9A97 /* Feed */ = {
+			isa = PBXGroup;
+			children = (
+				CF9D2D8036D8C9A0D588DED9 /* EventRowView.swift */,
+				9BACE9B632DACB64B9992FC3 /* PhotoDetailModalView.swift */,
+				BB98621869B70FD7AACAE2D7 /* SeparationAnxietyFeedView.swift */,
+			);
+			path = Feed;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		275B403CCD39619CD207FD39 /* DogMate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA90E11EAC53D7FB64CF2F80 /* Build configuration list for PBXNativeTarget "DogMate" */;
+			buildPhases = (
+				C0A1E0EEC8D1FE72363253FC /* Sources */,
+				C1D2E3F4A5B60718293A4B5C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DogMate;
+			packageProductDependencies = (
+			);
+			productName = DogMate;
+			productReference = B782F185782BE3630FFAB421 /* DogMate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A7FE7DCBCBDAEAF972044486 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 49EAFBC1D6ECFE4580E83343 /* Build configuration list for PBXProject "DogMate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CB09C0A8DE6D75A84F5F9018;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E29EEA7429DBACD815869756 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				275B403CCD39619CD207FD39 /* DogMate */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C1D2E3F4A5B60718293A4B5C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F60718293A4B5C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C0A1E0EEC8D1FE72363253FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E2D9A6AC149DCCC195A073A /* APIClient.swift in Sources */,
+				C66071706C5076C6486E9BAC /* AnimatedTreatJarView.swift in Sources */,
+				DAD69DE867CD88D3AC8018A9 /* AudioRecorderManager.swift in Sources */,
+				76377517563802D4C53411AA /* AudioWaveformView.swift in Sources */,
+				EF990B6FD7D347F9E523D019 /* Color+DesignToken.swift in Sources */,
+				6C067608E4CE8DE59A9E7C3E /* ContentView.swift in Sources */,
+				3AAF6392E64CE283A6256E5F /* DeviceModels.swift in Sources */,
+				C45E08DE237C53A52C73E712 /* DogMateApp.swift in Sources */,
+				1150996F3099978054B17FB5 /* DogMateViewModel.swift in Sources */,
+				EF4EA011EDE04D1A3270CDDD /* EnvironmentTrendView.swift in Sources */,
+				C0EF48FB22F4ED8E4CE36955 /* EventRowView.swift in Sources */,
+				3EAC76E1D064C35FD1F34992 /* HapticManager.swift in Sources */,
+				E10C93754D090E5E0A6C6525 /* HomeDashboardView.swift in Sources */,
+				0BDBD2658F0E69C82AD63C99 /* PhotoDetailModalView.swift in Sources */,
+				F5CE984B3ABEFD40034479F7 /* PushToTalkView.swift in Sources */,
+				73EE498AFC2C2AF3083AA00A /* SensorCardView.swift in Sources */,
+				8A25D6A0337EB04B4DE154B3 /* SensorDetailSheetView.swift in Sources */,
+				BB94CF0AE9148DE0D1CD526F /* SeparationAnxietyFeedView.swift in Sources */,
+				B06C5D7224E34E6A69B751FB /* TelemetryChartView.swift in Sources */,
+				D4F1EA3E24A6AAE368B7EB9C /* TreatGaugeCardView.swift in Sources */,
+				96ED80377DBD39117E6A15F0 /* Typography+DesignToken.swift in Sources */,
+				674075790444CEC2C6E21500 /* View+DesignModifier.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		03B2DF6B95D5C90F678ADA92 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		549F7DBFBA8EF1B627D56B4E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HHBXQX4XV4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DogMate/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "멍메이트";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "반려견에게 목소리를 전달하기 위해 마이크 권한이 필요합니다.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.minjung.dogmate;
+				PRODUCT_NAME = DogMate;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8972E4C85B7B7E243542DE30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = HHBXQX4XV4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DogMate/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "멍메이트";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "반려견에게 목소리를 전달하기 위해 마이크 권한이 필요합니다.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.minjung.dogmate;
+				PRODUCT_NAME = DogMate;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8A983E4F9245FF3CBCDE9C8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		49EAFBC1D6ECFE4580E83343 /* Build configuration list for PBXProject "DogMate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A983E4F9245FF3CBCDE9C8B /* Debug */,
+				03B2DF6B95D5C90F678ADA92 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BA90E11EAC53D7FB64CF2F80 /* Build configuration list for PBXNativeTarget "DogMate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				549F7DBFBA8EF1B627D56B4E /* Debug */,
+				8972E4C85B7B7E243542DE30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A7FE7DCBCBDAEAF972044486 /* Project object */;
+}

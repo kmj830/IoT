@@ -1,0 +1,30 @@
+name: DogMate
+options:
+  bundleIdPrefix: com.dogmate
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  DogMate:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: DogMate
+    info:
+      path: DogMate/Resources/Info.plist
+      properties:
+        NSMicrophoneUsageDescription: "반려견에게 목소리를 전달하기 위해 마이크 권한이 필요합니다."
+        CFBundleDisplayName: "멍메이트"
+    settings:
+      base:
+        PRODUCT_NAME: "DogMate"
+        PRODUCT_BUNDLE_IDENTIFIER: "com.minjung.dogmate"
+        SWIFT_VERSION: "5.0"
+        ENABLE_PREVIEWS: YES
+        CODE_SIGNING_ALLOWED: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: DogMate/Resources/Info.plist
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "반려견에게 목소리를 전달하기 위해 마이크 권한이 필요합니다."
+        INFOPLIST_KEY_CFBundleDisplayName: "멍메이트"
