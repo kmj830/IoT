@@ -56,9 +56,10 @@ instance/
 *.swp
 *~
 
-# 운영체제 (OS) 파일
+# 운영체제 (OS) 및 오피스 임시 파일
 .DS_Store
 Thumbs.db
+~$*
 
 # iOS / Xcode (frontend/)
 frontend/**/xcuserdata/
