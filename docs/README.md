@@ -26,7 +26,7 @@
 ### 3. 발표 자료 (`presentation/`) 및 제출용 PDF
 | 파일 | 설명 |
 | :--- | :--- |
-| [presentation/멍메이트_최종발표_v2.pptx](./presentation/멍메이트_최종발표_v2.pptx) | IoT기초설계 최종 발표 자료 최신본 (실제 아키텍처·핀맵·보정값 반영, 20장) |
+| [presentation/멍메이트_최종발표_v2.pptx](./presentation/멍메이트_최종발표_v2.pptx) | IoT기초설계 최종 발표 자료 최신본 (실제 아키텍처·핀맵·최신 앱 캡처·소스코드·문제해결·결론 반영, 23장) |
 | [presentation/멍메이트_최종발표_v1.pptx](./presentation/멍메이트_최종발표_v1.pptx) | IoT기초설계 최종 발표 자료 초안 (v1) |
 | [기획서.pdf](./기획서.pdf) | 초기 프로젝트 설계 기획서 PDF |
 | [백엔드 기획서.pdf](./백엔드%20기획서.pdf) | 클라우드 백엔드 아키텍처 기획서 PDF |
