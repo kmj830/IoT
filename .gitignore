@@ -1,9 +1,15 @@
-# 강의계획서 파일
+# 강의 참고자료 및 저작권/임시 문서
 강의계획서.pdf
+docs/배경논문.pdf
+docs/라즈베리파이 구성품 확인.pdf
+docs/image/
 
-# docs 폴더 내 문서 허용
-!docs/
-!docs/**
+# 중복/초기 핸드오프 문서 및 구버전 발표 초안 (최종본 v4.pptx만 관리)
+docs/for_frontend/
+docs/FRONTEND_INTEGRATION_GUIDE.md
+docs/presentation/멍메이트_최종발표_v1.pptx
+docs/presentation/멍메이트_최종발표_v2.pptx
+docs/presentation/멍메이트_최종발표_v3.pptx
 
 # Python
 __pycache__/
@@ -18,7 +24,7 @@ downloads/
 eggs/
 .eggs/
 lib/
-lib64/0
+lib64/
 parts/
 sdist/
 var/
@@ -26,6 +32,9 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+.coverage
+.mypy_cache/
 
 # 가상환경 (Virtual Environments)
 venv/
@@ -44,6 +53,9 @@ secrets/
 *key*.json
 credentials*.json
 *.pem
+*.key
+*.p12
+*.mobileprovision
 
 # Flask & 웹 연동
 instance/
@@ -60,6 +72,8 @@ instance/
 .DS_Store
 Thumbs.db
 ~$*
+*.tmp
+*.bak
 
 # iOS / Xcode (frontend/)
 frontend/**/xcuserdata/
@@ -67,6 +81,8 @@ frontend/**/*.xcuserstate
 frontend/**/DerivedData/
 frontend/build/
 frontend/.swiftpm/
+*.ipa
+*.xcarchive
 
 # 런타임 로그 및 업로드/테스트 미디어
 *.log
@@ -74,10 +90,4 @@ web/static/uploads/
 testsound/
 testphoto/
 scratch/
-
-# 로컬 에이전트 스킬 설정
-skills/
-frontend/skills/
-frontend/.agents/
-frontend/skills-lock.json
 

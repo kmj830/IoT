@@ -131,7 +131,7 @@ CREATE TABLE feed_logs (
 
 ## 6. REST API 엔드포인트 요약
 
-전체 상세 스펙은 서버 실행 후 `GET /docs` (Swagger UI) 또는 [`docs/for_frontend/API_SPECIFICATION.md`](./for_frontend/API_SPECIFICATION.md)에서 확인할 수 있습니다.
+전체 상세 스펙은 서버 실행 후 `GET /docs` (Swagger UI) 및 `GET /api/v1/swagger.json`에서 확인할 수 있습니다.
 
 | 구분 | 메서드 | 엔드포인트 | 주요 기능 |
 | :---: | :---: | :--- | :--- |
