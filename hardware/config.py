@@ -38,7 +38,7 @@ BARK_CONFIDENCE_THRESHOLD = 0.35 # YAMNet 짖음 신뢰도 임계값 (기획서 
 BARK_COOLDOWN_SEC = 5            # 연속 짖음 이벤트 업로드 쿨다운 (발표·시연용 5초)
 
 # 6. 야간 안심 조명 (조도 센서 연동)
-NIGHT_LIGHT_THRESHOLD_LUX = 150  # 150 Lux 이하 시 야간 안심 LED 자동 점등
+NIGHT_LIGHT_THRESHOLD_LUX = 150  # 150 Lux 미만 시 야간 안심 LED 자동 점등
 
 # 7. 현관문 배회(ROI) 및 강아지 객체 인식 임계값 (Ogata 2016 논문 기반)
 DOORWAY_STAY_THRESHOLD_SEC = 5.0 # 현관 구역 5초 이상 지속 체류 시 분리불안 배회 경보 트리거

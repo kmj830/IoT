@@ -47,7 +47,7 @@ def read_sound_level():
 
 def detect_noise_spike(threshold_db=SOUND_ALERT_THRESHOLD):
     """
-    설정된 데시벨 임계값(기본 70dB)을 초과하는 소음 급증이 감지되었는지 확인합니다.
+    설정된 데시벨 임계값(기본 65dB) 이상인 소음 급증이 감지되었는지 확인합니다.
     """
     current_db = read_sound_level()
     return current_db >= threshold_db, current_db
